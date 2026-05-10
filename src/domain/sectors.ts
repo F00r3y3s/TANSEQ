@@ -11,120 +11,59 @@ export type SectorSeed = {
 
 export const sectorSeeds: readonly SectorSeed[] = [
   {
-    description:
-      "Exploration, production, refinery, and field-operations challenges across upstream and downstream energy systems.",
+    description: "MoE national directives, policy challenges, and federal education initiatives.",
     displayOrder: 1,
-    iconKey: "oil-gas",
+    iconKey: "ministry",
     isVisible: true,
-    name: "Oil & Gas",
-    slug: "oil-gas",
+    name: "Ministry of Education",
+    slug: "moe",
   },
   {
-    description:
-      "Grid resilience, water, power, and utility-service challenges affecting national infrastructure and operations.",
+    description: "Government school operational challenges, principal directives, and public K-12 innovation.",
     displayOrder: 2,
-    iconKey: "energy-utilities",
+    iconKey: "public-schools",
     isVisible: true,
-    name: "Energy & Utilities",
-    slug: "energy-utilities",
+    name: "Public Schools (K-12)",
+    slug: "public-schools",
   },
   {
-    description:
-      "Built-environment delivery, asset durability, and large-scale infrastructure coordination under demanding climate conditions.",
+    description: "Private school operators, curriculum innovation, and private K-12 institutional growth.",
     displayOrder: 3,
-    iconKey: "construction-infrastructure",
+    iconKey: "private-schools",
     isVisible: true,
-    name: "Construction & Infrastructure",
-    slug: "construction-infrastructure",
+    name: "Private Schools (K-12)",
+    slug: "private-schools",
   },
   {
-    description:
-      "Clinical, hospital, patient-data, and care-delivery challenges across public and private health networks.",
+    description: "University research, campus operations, student success, and higher education policy.",
     displayOrder: 4,
-    iconKey: "healthcare",
+    iconKey: "universities",
     isVisible: true,
-    name: "Healthcare",
-    slug: "healthcare",
+    name: "Universities & HE",
+    slug: "universities-he",
   },
   {
-    description:
-      "Banking operations, compliance, payments, risk, and customer-service innovation across regulated financial services.",
+    description: "Inter-disciplinary research, innovation labs, and national research center challenges.",
     displayOrder: 5,
-    iconKey: "finance-banking",
+    iconKey: "research",
     isVisible: true,
-    name: "Finance & Banking",
-    slug: "finance-banking",
+    name: "Research Institutions",
+    slug: "research-institutions",
   },
   {
-    description:
-      "Transport, warehousing, customs, routing, and last-mile challenges across regional and global supply networks.",
+    description: "Digital learning platforms, content providers, and technology-driven education solutions.",
     displayOrder: 6,
-    iconKey: "logistics-supply-chain",
+    iconKey: "edtech",
     isVisible: true,
-    name: "Logistics & Supply Chain",
-    slug: "logistics-supply-chain",
+    name: "EdTech Providers",
+    slug: "edtech-providers",
   },
   {
-    description:
-      "Factory efficiency, industrial automation, quality, maintenance, and production resilience for advanced manufacturing.",
+    description: "Education-focused non-profit entities, scholarship funds, and community learning initiatives.",
     displayOrder: 7,
-    iconKey: "manufacturing",
+    iconKey: "foundations",
     isVisible: true,
-    name: "Manufacturing",
-    slug: "manufacturing",
-  },
-  {
-    description:
-      "Software, platforms, cybersecurity, AI, and digital-transformation challenges that support cross-sector innovation.",
-    displayOrder: 8,
-    iconKey: "technology",
-    isVisible: true,
-    name: "Technology",
-    slug: "technology",
-  },
-  {
-    description:
-      "Guest experience, destination operations, accommodation, and service-delivery challenges across travel and hospitality.",
-    displayOrder: 9,
-    iconKey: "tourism-hospitality",
-    isVisible: true,
-    name: "Tourism & Hospitality",
-    slug: "tourism-hospitality",
-  },
-  {
-    description:
-      "Learning delivery, campus operations, workforce readiness, and education technology challenges across institutions.",
-    displayOrder: 10,
-    iconKey: "education",
-    isVisible: true,
-    name: "Education",
-    slug: "education",
-  },
-  {
-    description:
-      "Public safety, emergency response, civil-defense readiness, and secure coordination challenges for frontline agencies.",
-    displayOrder: 11,
-    iconKey: "police-civil-defense",
-    isVisible: true,
-    name: "Police & Civil Defense",
-    slug: "police-civil-defense",
-  },
-  {
-    description:
-      "Airport, airline, air-traffic, maintenance, and passenger-experience challenges across the aviation ecosystem.",
-    displayOrder: 12,
-    iconKey: "aviation",
-    isVisible: true,
-    name: "Aviation",
-    slug: "aviation",
-  },
-  {
-    description:
-      "Solar deployment, storage, distributed generation, and clean-energy optimization challenges distinct from utility operations.",
-    displayOrder: 13,
-    iconKey: "solar-energy",
-    isVisible: true,
-    name: "Solar & Energy",
-    slug: "solar-energy",
+    name: "Foundations & NGOs",
+    slug: "foundations-ngos",
   },
 ] as const;

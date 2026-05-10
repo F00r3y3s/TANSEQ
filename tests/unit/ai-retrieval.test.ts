@@ -7,7 +7,7 @@ import type {
   PublicChallengeRecord,
   PublicSolutionRecord,
 } from "@/domain/public-records";
-import { createLocalNasqAiProvider } from "@/lib/ai/provider";
+import { createLocalTanseqAiProvider } from "@/lib/ai/provider";
 import {
   buildAiRetrievalDocuments,
   createDraftAssistInput,
@@ -111,7 +111,7 @@ describe("ai retrieval helpers", () => {
   });
 
   it("ranks the most relevant evidence and shapes citation-safe records", async () => {
-    const provider = createLocalNasqAiProvider();
+    const provider = createLocalTanseqAiProvider();
     const documents = buildAiRetrievalDocuments({
       challenges: [healthcareChallenge],
       solutions: [healthcareSolution, energySolution],
@@ -140,7 +140,7 @@ describe("ai retrieval helpers", () => {
   });
 
   it("turns a signed-in conversation and evidence into an editable challenge draft input", async () => {
-    const provider = createLocalNasqAiProvider();
+    const provider = createLocalTanseqAiProvider();
     const draftInput = await createDraftAssistInput({
       conversationId: "conversation-1",
       conversationTitle: "Hospital Interoperability",

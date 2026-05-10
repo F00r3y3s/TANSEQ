@@ -134,64 +134,70 @@ export const getCurrentViewer = cache(async () => {
     return createAnonymousViewer({ authConfigured: false });
   }
 
-  const supabase = await getSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  try {
+    const supabase = await getSupabaseServerClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
-  if (!user) {
+    if (!user) {
+      return createAnonymousViewer({ authConfigured: true });
+    }
+
+    const [profileResult, membershipsResult] = await Promise.all([
+      supabase
+        .from("profiles")
+        .select(
+          "id, email, display_name, first_name, last_name, avatar_url, platform_role, locale, created_at, updated_at",
+        )
+        .eq("id", user.id)
+        .maybeSingle(),
+      supabase
+        .from("memberships")
+        .select(
+          "id, user_id, company_id, role, verification_status, is_primary, verified_at, suspended_at, created_at, updated_at",
+        )
+        .eq("user_id", user.id)
+        .order("is_primary", { ascending: false })
+        .order("created_at", { ascending: true }),
+    ]);
+
+    const profile = profileResult.data
+      ? mapProfileRecord(profileResult.data as ProfileRecord)
+      : null;
+    const memberships = (membershipsResult.data ?? []).map((record) =>
+      mapMembershipRecord(record as MembershipRecord),
+    );
+
+    const companyIds = [...new Set(memberships.map((membership) => membership.companyId))];
+    let companies: CompanyProfile[] = [];
+
+    if (companyIds.length > 0) {
+      const { data } = await supabase
+        .from("company_profiles")
+        .select(
+          "id, slug, name, description, website_url, headquarters_label, country_code, city, logo_path, is_public, created_at, updated_at",
+        )
+        .in("id", companyIds)
+        .order("name", { ascending: true });
+
+      companies = (data ?? []).map((record) =>
+        mapCompanyProfileRecord(record as CompanyProfileRecord),
+      );
+    }
+
+    return buildViewerContext({
+      authConfigured: true,
+      authUser: mapAuthUser(user),
+      companies,
+      memberships,
+      profile,
+    });
+  } catch (error) {
+    console.error("Failed to fetch current viewer from Supabase", error);
+
     return createAnonymousViewer({ authConfigured: true });
   }
-
-  const [profileResult, membershipsResult] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select(
-        "id, email, display_name, first_name, last_name, avatar_url, platform_role, locale, created_at, updated_at",
-      )
-      .eq("id", user.id)
-      .maybeSingle(),
-    supabase
-      .from("memberships")
-      .select(
-        "id, user_id, company_id, role, verification_status, is_primary, verified_at, suspended_at, created_at, updated_at",
-      )
-      .eq("user_id", user.id)
-      .order("is_primary", { ascending: false })
-      .order("created_at", { ascending: true }),
-  ]);
-
-  const profile = profileResult.data
-    ? mapProfileRecord(profileResult.data as ProfileRecord)
-    : null;
-  const memberships = (membershipsResult.data ?? []).map((record) =>
-    mapMembershipRecord(record as MembershipRecord),
-  );
-
-  const companyIds = [...new Set(memberships.map((membership) => membership.companyId))];
-  let companies: CompanyProfile[] = [];
-
-  if (companyIds.length > 0) {
-    const { data } = await supabase
-      .from("company_profiles")
-      .select(
-        "id, slug, name, description, website_url, headquarters_label, country_code, city, logo_path, is_public, created_at, updated_at",
-      )
-      .in("id", companyIds)
-      .order("name", { ascending: true });
-
-    companies = (data ?? []).map((record) =>
-      mapCompanyProfileRecord(record as CompanyProfileRecord),
-    );
-  }
-
-  return buildViewerContext({
-    authConfigured: true,
-    authUser: mapAuthUser(user),
-    companies,
-    memberships,
-    profile,
-  });
 });
 
 export async function requireRouteAccess(pathname: string) {

@@ -101,7 +101,7 @@ export function SolutionEditorForm({
       <input name="solutionId" type="hidden" value={formValues.solutionId} />
 
       <div className={shell.fieldGroup}>
-        <FieldLabel htmlFor="sectorId">Industry Sector</FieldLabel>
+        <FieldLabel htmlFor="sectorId">Education Sector</FieldLabel>
         <SelectField
           disabled={isDisabled}
           id="sectorId"

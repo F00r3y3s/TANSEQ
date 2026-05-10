@@ -1,28 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
-  --font-heading: "Inter";
-  --font-body: "Roboto";
+  --font-heading: "IBM Plex Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
   --font-arabic: "Noto Kufi Arabic";
-  --gold: #cba344;
-  --gold-lt: #d7bc6d;
-  --gold-dk: #92722a;
-  --gold-pale: #f9f7ed;
-  --bg: #f7f7f7;
+  --gold: #E8A020;
+  --gold-lt: #f3c267;
+  --gold-dk: #b97f1a;
+  --gold-pale: #fef8e8;
+  --bg: #F8F6F1;
   --white: #ffffff;
   --surf2: #f1f3f5;
-  --bdr: #e1e3e5;
+  --bdr: #E2E6F0;
   --bdr2: #c3c6cb;
-  --t1: #1b1d21;
-  --t2: #4b4f58;
-  --t3: #797e86;
-  --green: #4a9d5c;
-  --green-dk: #2f6f3c;
-  --green-bg: #f3faf4;
-  --red: #d83731;
-  --red-bg: #fef2f2;
-  --blue: #4f98ff;
-  --blue-bg: #e7f5ff;
-  --teal: #00abeb;
-  --teal-bg: #effaff;
+  --t1: #1A1A2E;
+  --t2: #6B7A99;
+  --t3: #8a96ae;
+  --green: #2E7D52;
+  --green-dk: #1e5236;
+  --green-bg: #f0f7f3;
+  --red: #C0392B;
+  --red-bg: #fdf2f0;
+  --blue: #1B3A6B;
+  --blue-bg: #e8ecf1;
+  --teal: #3b82f6;
+  --teal-bg: #eff6ff;
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -31,8 +34,8 @@
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05);
   --shadow-lift: 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.1);
-  --shadow-gold: 0 2px 8px rgba(203, 163, 68, 0.3);
-  --focus-ring: 0 0 0 3px rgba(203, 163, 68, 0.24);
+  --shadow-gold: 0 2px 8px rgba(232, 160, 32, 0.3);
+  --focus-ring: 0 0 0 3px rgba(232, 160, 32, 0.24);
   --page-width: 1280px;
   --transition-fast: 0.15s ease;
 }
@@ -117,8 +120,8 @@ select {
 .app-shell {
   min-height: 100vh;
   background:
-    radial-gradient(circle at top right, rgba(203, 163, 68, 0.12), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(247, 247, 247, 0.96) 100%);
+    radial-gradient(circle at top right, rgba(27, 58, 107, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 246, 241, 0.96) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

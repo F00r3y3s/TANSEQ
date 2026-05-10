@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { adminRoutes, memberRoutes, publicRoutes } from "@/config/routes";
+import { adminRoutes, memberRoutes } from "@/config/routes";
 import {
   primaryNavigation,
   resolvePrimaryNavigation,
@@ -16,6 +16,7 @@ describe("shell config", () => {
       "Browse Challenges",
       "Submit Challenge",
       "Solutions",
+      "Institutions",
       "AI Assistant",
       "Analytics",
     ]);
@@ -23,7 +24,15 @@ describe("shell config", () => {
 
   it("covers every planned route with a shell definition", () => {
     expect(routeSkeletons.map((route) => route.pattern)).toEqual([
-      ...publicRoutes,
+      "/",
+      "/challenges",
+      "/challenges/[slug]",
+      "/solutions",
+      "/institutions",
+      "/institutions/[slug]",
+      "/solutions/[slug]",
+      "/ai",
+      "/analytics",
       ...memberRoutes,
       ...adminRoutes,
     ]);

@@ -11,13 +11,15 @@ describe("public demo content", () => {
   it("provides enough challenge and solution records to exercise pagination", () => {
     const snapshot = createPublicDemoSnapshot();
 
-    expect(snapshot.challenges.length).toBe(sectorSeeds.length * 15);
-    expect(snapshot.solutions.length).toBe(sectorSeeds.length * 4);
+    expect(snapshot.challenges.length).toBe(195);
+    expect(snapshot.solutions.length).toBe(52);
+    expect(snapshot.companies.length).toBe(13);
     expect(snapshot.metrics?.publishedChallengeCount).toBe(snapshot.challenges.length);
     expect(snapshot.metrics?.publishedSolutionCount).toBe(snapshot.solutions.length);
+    expect(snapshot.metrics?.publicCompanyCount).toBe(13);
   });
 
-  it("creates exactly 15 challenge posts per sector with a solved and open mix", () => {
+  it("creates the required education-sector distribution with a matched and open mix", () => {
     const snapshot = createPublicDemoSnapshot();
     const countsBySector = new Map<string, number>();
 
@@ -29,9 +31,10 @@ describe("public demo content", () => {
     });
 
     expect(countsBySector.size).toBe(sectorSeeds.length);
-    expect([...countsBySector.values()]).toEqual(new Array(sectorSeeds.length).fill(15));
+    expect([...countsBySector.values()]).toEqual([29, 28, 28, 28, 27, 28, 27]);
     expect(snapshot.challenges.some((challenge) => challenge.linkedSolutionCount === 0)).toBe(true);
     expect(snapshot.challenges.some((challenge) => challenge.linkedSolutionCount > 0)).toBe(true);
+    expect(snapshot.challenges.filter((challenge) => challenge.linkedSolutionCount > 0)).toHaveLength(98);
   });
 
   it("covers named and anonymous challenges plus free, paid, and contact solutions", () => {
@@ -46,16 +49,25 @@ describe("public demo content", () => {
   });
 
   it("exposes stable detail lookups and linked challenge-solution relationships", () => {
-    const challenge = getDemoChallengeBySlug("hospital-bed-orchestration");
-    const solution = getDemoSolutionBySlug("bed-command-center");
+    const challenge = getDemoChallengeBySlug("policy-implementation-evidence-federal-policy-teams");
+    const solution = getDemoSolutionBySlug("national-policy-delivery-control-tower");
 
     expect(challenge).toMatchObject({
       linkedSolutionCount: 1,
-      slug: "hospital-bed-orchestration",
+      slug: "policy-implementation-evidence-federal-policy-teams",
     });
     expect(solution).toMatchObject({
       linkedChallengeCount: 2,
-      slug: "bed-command-center",
+      slug: "national-policy-delivery-control-tower",
     });
+  });
+
+  it("keeps public demo records free from legacy industry references", () => {
+    const snapshot = createPublicDemoSnapshot();
+    const text = JSON.stringify(snapshot).toLowerCase();
+
+    for (const blocked of ["agadnoc", "oil", "gas", "pipeline", "aviation"]) {
+      expect(text).not.toContain(blocked);
+    }
   });
 });

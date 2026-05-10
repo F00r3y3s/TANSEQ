@@ -145,7 +145,7 @@ function mapMessageItem({
     createdAtLabel: formatConversationDate(message.created_at),
     id: message.id,
     role: message.role,
-    senderLabel: isAssistant ? "NASQ AI" : "You",
+    senderLabel: isAssistant ? "TANSEQ AI" : "You",
   };
 }
 
@@ -170,7 +170,7 @@ export async function getAiAssistantPageData(
       conversationMissing: false,
       conversations: [],
       currentConversationId: null,
-      currentConversationTitle: "NASQ AI Assistant",
+      currentConversationTitle: "TANSEQ AI Assistant",
       draftAssistHint:
         viewer.status === "authenticated"
           ? "Connect Supabase before AI draft assist can create editable challenge drafts."
@@ -306,7 +306,7 @@ export async function getAiAssistantPageData(
     conversationMissing,
     conversations: conversationSummaries,
     currentConversationId,
-    currentConversationTitle: selectedConversation?.title ?? "NASQ AI Assistant",
+    currentConversationTitle: selectedConversation?.title ?? "TANSEQ AI Assistant",
     draftAssistHint:
       viewer.status !== "authenticated"
         ? null

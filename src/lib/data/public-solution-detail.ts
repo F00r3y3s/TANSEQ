@@ -295,7 +295,7 @@ function buildProviderProfile(provider: PublicCompanyProfileRecord | null): Deta
   return {
     description:
       provider.description ??
-      "Verified public company profile supporting named solution publication on NASQ NACIRE.",
+      "Verified institutional profile supporting named solution publication on TANSEQ Education.",
     headquartersLabel: provider.headquartersLabel,
     locationLabel: locationLabel || "Public company profile",
     name: provider.name,

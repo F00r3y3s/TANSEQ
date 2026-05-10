@@ -1,47 +1,47 @@
 export const sampleChallenges = [
   {
-    companyLabel: "ADNOC Group",
-    meta: ["💡 3", "👁 124", "🌍 Global"],
-    sectorLabel: "Oil & Gas",
+    companyLabel: "Emirates Schools Establishment",
+    meta: ["3 matches", "124 views", "UAE"],
+    sectorLabel: "Public Schools (K-12)",
     sectorTone: "gold" as const,
     statusLabel: "Solved",
     statusTone: "green" as const,
     summary:
-      "Conventional inspection methods are cost-prohibitive for deep-water pipelines in harsh saline environments.",
-    title: "Pipeline Corrosion Detection in Subsea Environments",
+      "Attendance risk signals arrive too late for school teams to coordinate family outreach and student support.",
+    title: "Absenteeism Prediction in Public Schools",
   },
   {
     anonymous: true,
-    meta: ["💡 1", "👁 89", "🇦🇪 UAE"],
-    sectorLabel: "Healthcare",
+    meta: ["1 match", "89 views", "UAE"],
+    sectorLabel: "Universities & HE",
     sectorTone: "blue" as const,
     statusLabel: "Open",
     statusTone: "red" as const,
     summary:
-      "Fragmented records across public and private networks create delays in emergency care and duplicate diagnostics.",
-    title: "Patient Data Interoperability Between Hospitals",
+      "Advisors need earlier signals when first-year learners show academic, wellbeing, or belonging risks.",
+    title: "First-Year Dropout Risk",
   },
   {
-    companyLabel: "Aldar Properties",
-    meta: ["💡 2", "👁 201", "🇦🇪 UAE"],
-    sectorLabel: "Construction",
+    companyLabel: "Technology Innovation Institute",
+    meta: ["2 matches", "201 views", "UAE"],
+    sectorLabel: "Research Institutions",
     sectorTone: "teal" as const,
     statusLabel: "Solved",
     statusTone: "green" as const,
     summary:
-      "Standard materials degrade under sustained 50°C+ temperatures, increasing maintenance costs significantly.",
-    title: "Heat-Resistant Materials for Extreme UAE Climates",
+      "Research teams need a clearer path from promising outputs to pilots, partner validation, and adoption.",
+    title: "Research Translation Visibility",
   },
   {
     anonymous: true,
-    meta: ["💡 0", "👁 56", "🌍 Global"],
-    sectorLabel: "Logistics",
+    meta: ["0 matches", "56 views", "UAE"],
+    sectorLabel: "Foundations & NGOs",
     sectorTone: "teal" as const,
     statusLabel: "Open",
     statusTone: "red" as const,
     summary:
-      "Fulfillment drops below 78% during Ramadan and National Day due to address accuracy and driver shortages.",
-    title: "Last-Mile Delivery Failures During Peak Season",
+      "Grant-funded education programs need shared evidence measures without exposing sensitive beneficiary data.",
+    title: "Outcome Evidence Across Education Grants",
   },
 ] as const;
 
@@ -51,44 +51,44 @@ export const sampleSolutions = [
     publicationLabel: "Free Solution",
     publicationTone: "green" as const,
     regionLabel: "Global · TechSolutions UAE",
-    sectorLabel: "Oil & Gas",
+    sectorLabel: "Public Schools (K-12)",
     sectorTone: "gold" as const,
     summary:
-      "Deploys autonomous underwater vehicles with multi-beam ultrasonic sensors and ML anomaly detection. Reduces inspection cost by 60% versus manual diving operations.",
-    title: "AI-Powered Ultrasonic Corrosion Mapping for Subsea Pipelines",
+      "Combines attendance, timetable, transport, and case-note signals with counselor workflows for early intervention.",
+    title: "Predictive Absenteeism Dashboard",
     votes: 47,
   },
   {
     engagementLabel: "2 matches",
     publicationLabel: "Paid Solution",
     publicationTone: "gold" as const,
-    regionLabel: "UAE Market · MedTech Arabia",
-    sectorLabel: "Healthcare",
+    regionLabel: "UAE Market · Khalifa University",
+    sectorLabel: "Universities & HE",
     sectorTone: "blue" as const,
     summary:
-      "Middleware integration using HL7 FHIR standards to create unified patient records, with consent management and UAE DHA compliance modules.",
-    title: "FHIR-Compliant Patient Data Exchange Platform",
+      "Uses academic, engagement, and advising data to prioritize outreach and measure which interventions improve persistence.",
+    title: "First-Year Success Triage",
     votes: 31,
   },
   {
     engagementLabel: "1 match",
     publicationLabel: "Free Solution",
     publicationTone: "green" as const,
-    regionLabel: "GCC · Aldar R&D",
-    sectorLabel: "Construction",
+    regionLabel: "GCC · TII Labs",
+    sectorLabel: "Research Institutions",
     sectorTone: "teal" as const,
     summary:
-      "Open specifications for aerogel-reinforced insulation panels designed for sustained 50°C+ UAE operating conditions.",
-    title: "Aerogel Composite Insulation Panels for Hot Climates",
+      "Creates partner matching, evidence packaging, and IP disclosure workflows for research commercialization teams.",
+    title: "Research Translation Hub",
     votes: 88,
   },
 ] as const;
 
 export const sectorProgress = [
-  { count: "386", label: "Oil & Gas", width: "85%" },
-  { count: "241", label: "Construction", width: "55%" },
-  { count: "198", label: "Healthcare", width: "43%" },
-  { count: "172", label: "Logistics", width: "38%" },
+  { count: "386", label: "Public Schools", width: "85%" },
+  { count: "241", label: "Universities & HE", width: "55%" },
+  { count: "198", label: "EdTech Providers", width: "43%" },
+  { count: "172", label: "Research Institutions", width: "38%" },
 ] as const;
 
 export const activityFeed = [
@@ -99,8 +99,8 @@ export const activityFeed = [
   },
   {
     color: "var(--green)",
-    meta: "12 min · ADNOC",
-    text: "Solution posted — Oil & Gas",
+    meta: "12 min · ESE",
+    text: "Solution posted — Public Schools",
   },
   {
     color: "var(--blue)",

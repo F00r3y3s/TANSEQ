@@ -19,15 +19,20 @@ export interface PublicSectorRecord {
 }
 
 export interface PublicCompanyProfileRecord {
+  activeSince?: string | null;
   city: string | null;
   countryCode: string | null;
   description: string | null;
   headquartersLabel: string | null;
+  iconKey?: string | null;
   id: string;
+  institutionType?: string | null;
   logoPath: string | null;
   name: string;
+  privacyLevel?: string | null;
   publishedChallengeCount: number;
   publishedSolutionCount: number;
+  sectorFocus?: string | null;
   slug: string;
   websiteUrl: string | null;
 }

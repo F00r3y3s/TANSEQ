@@ -15,6 +15,8 @@ describe("route catalog", () => {
       "/challenges/[slug]",
       "/solutions",
       "/solutions/[slug]",
+      "/institutions",
+      "/institutions/[slug]",
       "/ai",
       "/analytics",
     ]);
@@ -57,6 +59,10 @@ describe("route catalog", () => {
       protected: false,
     });
     expect(resolveRouteAccess("/solutions/drone-corridor-kit")).toEqual({
+      group: "public",
+      protected: false,
+    });
+    expect(resolveRouteAccess("/institutions/khalifa-university")).toEqual({
       group: "public",
       protected: false,
     });

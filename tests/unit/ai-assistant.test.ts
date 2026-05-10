@@ -25,13 +25,13 @@ describe("ai assistant helpers", () => {
       normalizeAiAssistantSearchParams({
         conversation: [" convo-1 ", "convo-2"],
         prompt:
-          "  Hospital data sharing between providers in the UAE and GCC?  ",
+          "  University research data sharing between UAE institutions?  ",
         status: " thread_created ",
       }),
     ).toEqual({
       conversationId: "convo-1",
       prompt:
-        "Hospital data sharing between providers in the UAE and GCC?",
+        "University research data sharing between UAE institutions?",
       status: "thread_created",
     });
 
@@ -39,12 +39,12 @@ describe("ai assistant helpers", () => {
       normalizeAiPromptInput({
         conversationId: " convo-1 ",
         prompt:
-          "  Show me logistics coordination issues during Ramadan and peak-season demand.  ",
+          "  Show me public school absenteeism issues and intervention patterns.  ",
       }),
     ).toEqual({
       conversationId: "convo-1",
       prompt:
-        "Show me logistics coordination issues during Ramadan and peak-season demand.",
+        "Show me public school absenteeism issues and intervention patterns.",
     });
   });
 
@@ -63,31 +63,31 @@ describe("ai assistant helpers", () => {
 
     expect(
       buildAiConversationTitle(
-        "How can hospitals improve data interoperability without exposing patient identity in cross-network triage?",
+        "How can universities improve research data sharing without exposing sensitive student or project identity?",
       ),
-    ).toBe("How can hospitals improve data interoperability without...");
+    ).toBe("How can universities improve research data sharing...");
   });
 
   it("builds preview-mode assistant replies without pretending retrieval is finished", () => {
-    const energyReply = buildAssistantPreviewReply({
+    const publicSchoolsReply = buildAssistantPreviewReply({
       isSignedIn: false,
-      prompt: "Free solutions for energy waste in UAE commercial buildings?",
+      prompt: "Absenteeism prediction tools for public primary schools?",
     });
-    const healthcareReply = buildAssistantPreviewReply({
+    const universityReply = buildAssistantPreviewReply({
       isSignedIn: true,
-      prompt: "Healthcare data sharing between hospitals?",
+      prompt: "Shared research data governance between UAE universities?",
     });
 
-    expect(energyReply).toContain("Energy");
-    expect(energyReply).toContain("/solutions");
-    expect(energyReply).toContain("preview mode");
-    expect(healthcareReply).toContain("Healthcare");
-    expect(healthcareReply).toContain("saved to your signed-in continuity thread");
+    expect(publicSchoolsReply).toContain("Public Schools");
+    expect(publicSchoolsReply).toContain("/solutions");
+    expect(publicSchoolsReply).toContain("preview mode");
+    expect(universityReply).toContain("Universities");
+    expect(universityReply).toContain("saved to your signed-in continuity thread");
   });
 
   it("locks suggested prompts, guest cookie name, and user-facing status copy", () => {
-    expect(guestAiSessionCookieName).toBe("nasq_ai_guest_session");
-    expect(aiSuggestedPrompts).toHaveLength(4);
+    expect(guestAiSessionCookieName).toBe("tanseq_ai_guest_session");
+    expect(aiSuggestedPrompts).toHaveLength(6);
     expect(getAiConversationStatusMessage("thread_created")).toContain("Conversation started");
     expect(getAiConversationStatusMessage("message_sent")).toContain("Reply saved");
   });

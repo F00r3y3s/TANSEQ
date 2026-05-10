@@ -11,7 +11,7 @@
 
 .heroTone {
   background: linear-gradient(135deg, var(--gold-pale), var(--white) 70%);
-  border-color: rgba(203, 163, 68, 0.2);
+  border-color: rgba(232, 160, 32, 0.2);
 }
 
 .mutedTone {
@@ -38,4 +38,3 @@
   box-shadow: var(--shadow-lift);
   transform: translateY(-2px);
 }
-

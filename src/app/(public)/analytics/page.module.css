@@ -48,35 +48,35 @@
 }
 
 .chipGold {
-  border-color: rgba(203, 163, 68, 0.3);
-  background: rgba(203, 163, 68, 0.1);
+  border-color: rgba(232, 160, 32, 0.3);
+  background: rgba(232, 160, 32, 0.1);
   color: var(--gold-dk);
 }
 
 .chipRed {
-  border-color: rgba(216, 55, 49, 0.3);
+  border-color: rgba(192, 57, 43, 0.3);
   background: var(--red-bg);
   color: var(--red);
 }
 
 .chipGreen {
-  border-color: rgba(74, 157, 92, 0.3);
+  border-color: rgba(46, 125, 82, 0.3);
   background: var(--green-bg);
   color: var(--green);
 }
 
 .chipBlue {
-  border-color: rgba(79, 152, 255, 0.3);
+  border-color: rgba(27, 58, 107, 0.3);
   background: var(--blue-bg);
   color: var(--blue);
 }
 
 .notice {
   margin: 0 0 14px;
-  border: 1px dashed rgba(203, 163, 68, 0.34);
-  border-radius: 12px;
+  border: 1px dashed rgba(232, 160, 32, 0.34);
+  border-radius: var(--radius-sm);
   background:
-    linear-gradient(135deg, rgba(203, 163, 68, 0.08), rgba(79, 152, 255, 0.04)),
+    linear-gradient(135deg, rgba(232, 160, 32, 0.08), rgba(27, 58, 107, 0.04)),
     var(--white);
   color: var(--t2);
   font-size: 0.84rem;
@@ -385,17 +385,22 @@
   height: 196px;
 }
 
+.chartHitbox {
+  fill: transparent;
+  pointer-events: all;
+}
+
 .activityGrid {
   stroke: rgba(225, 227, 229, 0.95);
   stroke-width: 1;
 }
 
 .activityAreaGold {
-  fill: rgba(203, 163, 68, 0.12);
+  fill: rgba(232, 160, 32, 0.12);
 }
 
 .activityAreaGreen {
-  fill: rgba(74, 157, 92, 0.1);
+  fill: rgba(46, 125, 82, 0.1);
 }
 
 .activityLineGold,
@@ -429,6 +434,12 @@
 
 .activityDotGreen {
   fill: var(--green);
+}
+
+.activityDotPrevious {
+  fill: var(--white);
+  stroke: var(--bdr2);
+  stroke-width: 1.5;
 }
 
 .activityLabel,
@@ -539,6 +550,16 @@
   padding: 4px 0;
 }
 
+.regionRow span:first-child {
+  display: grid;
+  gap: 1px;
+}
+
+.regionRow small {
+  color: var(--t3);
+  font-size: 0.62rem;
+}
+
 .regionValue {
   font-weight: 600;
 }
@@ -572,6 +593,14 @@
   font-size: 0.7rem;
 }
 
+.sessionsDetail {
+  margin: 5px auto 0;
+  max-width: 190px;
+  color: var(--t2);
+  font-size: 0.66rem;
+  line-height: 1.4;
+}
+
 .bottomGrid {
   display: grid;
   grid-template-columns: 214px 1fr 1fr 214px;
@@ -589,14 +618,39 @@
 }
 
 .donut {
-  position: relative;
   width: 116px;
   height: 116px;
   flex-shrink: 0;
-  border-radius: 999px;
+  overflow: visible;
+  transform: rotate(-90deg);
 }
 
-.donutInner,
+.donutTrack,
+.donutSegment {
+  fill: none;
+  stroke-width: 18;
+}
+
+.donutTrack {
+  stroke: var(--bdr);
+}
+
+.donutSegment {
+  stroke-linecap: butt;
+  transition:
+    opacity var(--transition-fast),
+    stroke-width var(--transition-fast);
+}
+
+.donutSegment:hover {
+  opacity: 0.82;
+  stroke-width: 20;
+}
+
+.donutHole {
+  fill: var(--white);
+}
+
 .donutEmpty {
   position: absolute;
   inset: 24px;
@@ -617,9 +671,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   color: var(--t2);
   font-size: 0.72rem;
   min-width: 0;
+  padding: 4px 6px;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.legendItem:hover,
+.legendItemActive {
+  border-color: rgba(27, 58, 107, 0.18);
+  background: var(--blue-bg);
+  color: var(--blue);
 }
 
 .legendLabelWrap {
@@ -655,7 +720,6 @@
   height: 100px;
 }
 
-.sectorCard .donutInner,
 .sectorCard .donutEmpty {
   inset: 20px;
 }
@@ -795,7 +859,7 @@
 }
 
 .feedGold {
-  background: rgba(203, 163, 68, 0.12);
+  background: rgba(232, 160, 32, 0.12);
   color: var(--gold-dk);
 }
 
@@ -807,6 +871,87 @@
 .feedBlue {
   background: var(--blue-bg);
   color: var(--blue);
+}
+
+.detailPanel {
+  border: 1px solid var(--bdr);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  margin-top: 14px;
+  padding: 1.35rem 1.4rem;
+}
+
+.detailHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.detailStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.detailStat {
+  display: grid;
+  gap: 3px;
+  border: 1px solid var(--bdr);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 11px 12px;
+}
+
+.detailStat span {
+  color: var(--t1);
+  font-family: var(--font-mono), monospace;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.detailStat small,
+.detailItem small {
+  color: var(--t2);
+  font-size: 0.72rem;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.detailColumnTitle {
+  color: var(--t1);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.detailItem {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--bdr);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  padding: 10px;
+}
+
+.detailItem:hover {
+  border-color: rgba(27, 58, 107, 0.26);
+}
+
+.detailItem span {
+  color: var(--t1);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.35;
 }
 
 .feedTeal {
@@ -850,6 +995,10 @@
   .bottomGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 860px) {
@@ -892,5 +1041,13 @@
 
   .trafficRow {
     grid-template-columns: 72px 1fr auto;
+  }
+
+  .detailHeader {
+    flex-direction: column;
+  }
+
+  .detailStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

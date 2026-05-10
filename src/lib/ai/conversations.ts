@@ -1,12 +1,14 @@
 type SearchParamsRecord = Record<string, string | string[] | undefined>;
 
-export const guestAiSessionCookieName = "nasq_ai_guest_session";
+export const guestAiSessionCookieName = "tanseq_ai_guest_session";
 
 export const aiSuggestedPrompts = [
-  "Equipment downtime in our oil refinery — is this a known issue?",
-  "Free solutions for energy waste in UAE commercial buildings?",
-  "Healthcare data sharing between hospitals?",
-  "Logistics problems during Ramadan season?",
+  "Student dropout risk in first-year university programs — what solutions exist?",
+  "Absenteeism prediction tools for public primary schools in UAE?",
+  "How are UAE institutions addressing faculty digital literacy at scale?",
+  "Shared research data governance challenges across UAE universities?",
+  "EdTech curriculum alignment with MoE standards — available solutions?",
+  "Personalised learning gaps in K-12 hybrid classrooms?",
 ] as const;
 
 export type AiAssistantSearchParams = {
@@ -90,37 +92,76 @@ function detectSector(prompt: string) {
   const normalized = prompt.toLowerCase();
 
   if (
-    normalized.includes("hospital") ||
-    normalized.includes("health") ||
-    normalized.includes("patient")
+    normalized.includes("ministry") ||
+    normalized.includes("moe") ||
+    normalized.includes("policy") ||
+    normalized.includes("federal") ||
+    normalized.includes("curriculum")
   ) {
-    return "Healthcare";
+    return "Ministry of Education";
   }
 
   if (
-    normalized.includes("logistics") ||
-    normalized.includes("port") ||
-    normalized.includes("ramadan") ||
-    normalized.includes("supply")
+    normalized.includes("university") ||
+    normalized.includes("universities") ||
+    normalized.includes("higher education") ||
+    normalized.includes("dropout") ||
+    normalized.includes("faculty") ||
+    normalized.includes("research data") ||
+    normalized.includes("khalifa") ||
+    normalized.includes("uaeu") ||
+    normalized.includes("aus")
   ) {
-    return "Logistics & Supply Chain";
+    return "Universities & HE";
   }
 
   if (
-    normalized.includes("energy") ||
-    normalized.includes("refinery") ||
-    normalized.includes("oil") ||
-    normalized.includes("gas")
+    normalized.includes("public school") ||
+    normalized.includes("absenteeism") ||
+    normalized.includes("ese") ||
+    normalized.includes("superintendent") ||
+    normalized.includes("primary school")
   ) {
-    return "Energy";
+    return "Public Schools (K-12)";
   }
 
   if (
-    normalized.includes("police") ||
-    normalized.includes("civil defense") ||
-    normalized.includes("emergency")
+    normalized.includes("private school") ||
+    normalized.includes("gems") ||
+    normalized.includes("taaleem") ||
+    normalized.includes("hybrid classroom") ||
+    normalized.includes("teacher retention")
   ) {
-    return "Police & Civil Defense";
+    return "Private Schools (K-12)";
+  }
+
+  if (
+    normalized.includes("research institution") ||
+    normalized.includes("innovation lab") ||
+    normalized.includes("inter-disciplinary") ||
+    normalized.includes("research center")
+  ) {
+    return "Research Institutions";
+  }
+
+  if (
+    normalized.includes("edtech") ||
+    normalized.includes("digital learning") ||
+    normalized.includes("alef") ||
+    normalized.includes("platform") ||
+    normalized.includes("content provider")
+  ) {
+    return "EdTech Providers";
+  }
+
+  if (
+    normalized.includes("foundation") ||
+    normalized.includes("ngo") ||
+    normalized.includes("scholarship") ||
+    normalized.includes("philanthrop") ||
+    normalized.includes("impact")
+  ) {
+    return "Foundations & NGOs";
   }
 
   return "platform-wide";

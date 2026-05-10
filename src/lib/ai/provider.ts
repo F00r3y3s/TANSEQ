@@ -17,7 +17,7 @@ type OpenAiProviderEnvironment = {
   responseModel: string;
 };
 
-export type NasqAiProvider = {
+export type TanseqAiProvider = {
   embedTexts(texts: string[]): Promise<number[][]>;
   generateDraftSeed(input: DraftAssistSeedInput): Promise<AiDraftAssistSeed>;
   generateGroundedAnswer(input: GroundedAiAnswerInput): Promise<string>;
@@ -108,38 +108,48 @@ function detectPromptSector(value: string) {
   const normalized = value.toLowerCase();
 
   if (
-    normalized.includes("hospital") ||
-    normalized.includes("healthcare") ||
-    normalized.includes("patient") ||
-    normalized.includes("clinical")
+    normalized.includes("ministry") ||
+    normalized.includes("policy") ||
+    normalized.includes("regulation") ||
+    normalized.includes("federal")
   ) {
-    return "Healthcare";
+    return "Ministry of Education";
   }
 
   if (
-    normalized.includes("logistics") ||
-    normalized.includes("port") ||
-    normalized.includes("supply chain") ||
-    normalized.includes("ramadan")
+    normalized.includes("school") ||
+    normalized.includes("teacher") ||
+    normalized.includes("attendance") ||
+    normalized.includes("k-12")
   ) {
-    return "Logistics & Supply Chain";
+    return "Public Schools (K-12)";
   }
 
   if (
-    normalized.includes("oil") ||
-    normalized.includes("gas") ||
-    normalized.includes("refinery") ||
-    normalized.includes("energy")
+    normalized.includes("university") ||
+    normalized.includes("higher education") ||
+    normalized.includes("student success") ||
+    normalized.includes("graduate")
   ) {
-    return "Oil & Gas";
+    return "Universities & HE";
   }
 
   if (
-    normalized.includes("police") ||
-    normalized.includes("civil defense") ||
-    normalized.includes("emergency response")
+    normalized.includes("research") ||
+    normalized.includes("lab") ||
+    normalized.includes("publication") ||
+    normalized.includes("ip")
   ) {
-    return "Police & Civil Defense";
+    return "Research Institutions";
+  }
+
+  if (
+    normalized.includes("edtech") ||
+    normalized.includes("learning platform") ||
+    normalized.includes("lms") ||
+    normalized.includes("digital learning")
+  ) {
+    return "EdTech Providers";
   }
 
   return null;
@@ -239,9 +249,9 @@ function readOpenAiProviderEnvironment(
     apiKey,
     baseUrl: normalizeText(source.OPENAI_BASE_URL) || DEFAULT_OPENAI_BASE_URL,
     embeddingModel:
-      normalizeText(source.NASQ_AI_EMBEDDING_MODEL) || DEFAULT_OPENAI_EMBEDDING_MODEL,
+      normalizeText(source.TANSEQ_AI_EMBEDDING_MODEL) || DEFAULT_OPENAI_EMBEDDING_MODEL,
     responseModel:
-      normalizeText(source.NASQ_AI_RESPONSE_MODEL) || DEFAULT_OPENAI_RESPONSE_MODEL,
+      normalizeText(source.TANSEQ_AI_RESPONSE_MODEL) || DEFAULT_OPENAI_RESPONSE_MODEL,
   };
 }
 
@@ -311,7 +321,7 @@ async function callOpenAiJson<T>({
   return JSON.parse(outputText) as T;
 }
 
-function createLocalNasqAiProviderInternal(): NasqAiProvider {
+function createLocalTanseqAiProviderInternal(): TanseqAiProvider {
   return {
     async embedTexts(texts) {
       return texts.map((text) => buildLocalVector(text));
@@ -326,8 +336,8 @@ function createLocalNasqAiProviderInternal(): NasqAiProvider {
   };
 }
 
-function createOpenAiNasqProvider(environment: OpenAiProviderEnvironment): NasqAiProvider {
-  const localProvider = createLocalNasqAiProviderInternal();
+function createOpenAiTanseqProvider(environment: OpenAiProviderEnvironment): TanseqAiProvider {
+  const localProvider = createLocalTanseqAiProviderInternal();
 
   return {
     async embedTexts(texts) {
@@ -425,18 +435,18 @@ function createOpenAiNasqProvider(environment: OpenAiProviderEnvironment): NasqA
   };
 }
 
-export function createLocalNasqAiProvider() {
-  return createLocalNasqAiProviderInternal();
+export function createLocalTanseqAiProvider() {
+  return createLocalTanseqAiProviderInternal();
 }
 
-export function resolveNasqAiProvider(
+export function resolveTanseqAiProvider(
   source: NodeJS.ProcessEnv = process.env,
-): NasqAiProvider {
+): TanseqAiProvider {
   const environment = readOpenAiProviderEnvironment(source);
 
   if (!environment) {
-    return createLocalNasqAiProviderInternal();
+    return createLocalTanseqAiProviderInternal();
   }
 
-  return createOpenAiNasqProvider(environment);
+  return createOpenAiTanseqProvider(environment);
 }

@@ -19,15 +19,20 @@ type PublicSectorRow = {
 };
 
 type PublicCompanyProfileRow = {
+  active_since?: string | null;
   city: string | null;
   country_code: string | null;
   description: string | null;
   headquarters_label: string | null;
+  icon_key?: string | null;
   id: string;
+  institution_type?: string | null;
   logo_path: string | null;
   name: string;
+  privacy_level?: string | null;
   published_challenge_count: number;
   published_solution_count: number;
+  sector_focus?: string | null;
   slug: string;
   website_url: string | null;
 };
@@ -140,15 +145,20 @@ export function mapPublicCompanyProfileRow(
   row: PublicCompanyProfileRow,
 ): PublicCompanyProfileRecord {
   return {
+    activeSince: row.active_since ?? null,
     city: row.city,
     countryCode: row.country_code,
     description: row.description,
     headquartersLabel: row.headquarters_label,
+    iconKey: row.icon_key ?? null,
     id: row.id,
+    institutionType: row.institution_type ?? null,
     logoPath: row.logo_path,
     name: row.name,
+    privacyLevel: row.privacy_level ?? null,
     publishedChallengeCount: row.published_challenge_count,
     publishedSolutionCount: row.published_solution_count,
+    sectorFocus: row.sector_focus ?? null,
     slug: row.slug,
     websiteUrl: normalizeOptionalHttpUrl(row.website_url),
   };

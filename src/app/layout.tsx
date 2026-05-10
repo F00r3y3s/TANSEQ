@@ -6,11 +6,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "NASQ — NACIRE",
-    template: "%s | NASQ — NACIRE",
+    default: "TANSEQ",
+    template: "%s | TANSEQ",
   },
   description:
-    "UAE industry intelligence platform for public discovery, verified member submissions, and governed sector intelligence.",
+    "UAE national education intelligence ecosystem — where schools, universities and institutions share challenges and solutions",
 };
 
 type RootLayoutProps = {
@@ -19,8 +19,8 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

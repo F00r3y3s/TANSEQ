@@ -83,6 +83,8 @@ const routeAccessPolicies: Record<AppRoute, AccessRequirement> = {
   "/challenges": "public",
   "/challenges/[slug]": "public",
   "/drafts/[id]": "verified_member",
+  "/institutions": "public",
+  "/institutions/[slug]": "public",
   "/solutions": "public",
   "/solutions/[slug]": "public",
   "/submit": "verified_member",

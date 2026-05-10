@@ -315,7 +315,7 @@
   justify-content: center;
   border-radius: 10px;
   background: var(--gold);
-  box-shadow: 0 2px 8px rgba(203, 163, 68, 0.3);
+  box-shadow: 0 2px 8px rgba(232, 160, 32, 0.3);
   color: var(--white);
   font-family: var(--font-heading), system-ui, sans-serif;
   font-size: 11px;

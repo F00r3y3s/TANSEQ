@@ -12,6 +12,19 @@ const rangeHrefMap: Record<"7d" | "30d", Route> = {
   "30d": "/analytics?range=30d",
 };
 
+function buildSectorDetailHref(range: "7d" | "30d", sectorSlug: string): Route {
+  const params = new URLSearchParams();
+
+  if (range === "30d") {
+    params.set("range", range);
+  }
+
+  params.set("panel", "sector");
+  params.set("sector", sectorSlug);
+
+  return `/analytics?${params.toString()}` as Route;
+}
+
 const chipToneClassMap = {
   blue: styles.chipBlue,
   gold: styles.chipGold,
@@ -21,20 +34,20 @@ const chipToneClassMap = {
 
 const sparkToneMap = {
   blue: {
-    fill: "rgba(79, 152, 255, 0.14)",
-    stroke: "#4F98FF",
+    fill: "rgba(27, 58, 107, 0.14)",
+    stroke: "#1B3A6B",
   },
   gold: {
-    fill: "rgba(203, 163, 68, 0.16)",
-    stroke: "#CBA344",
+    fill: "rgba(232, 160, 32, 0.16)",
+    stroke: "#E8A020",
   },
   green: {
-    fill: "rgba(74, 157, 92, 0.14)",
-    stroke: "#4A9D5C",
+    fill: "rgba(46, 125, 82, 0.14)",
+    stroke: "#2E7D52",
   },
   red: {
-    fill: "rgba(216, 55, 49, 0.14)",
-    stroke: "#D83731",
+    fill: "rgba(192, 57, 43, 0.14)",
+    stroke: "#C0392B",
   },
 } as const;
 
@@ -178,6 +191,13 @@ function Sparkline({ points, tone }: { points: number[]; tone: ChartTone }) {
 
   return (
     <svg aria-hidden="true" className={styles.sparkline} viewBox="0 0 164 40">
+      <title>{`Trend: ${points.join(", ")}`}</title>
+      <defs>
+        <filter id="sparklineGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
       <path d={buildAreaPath(points, 164, 40, 0)} fill={palette.fill} />
       <path
         d={buildSmoothPath(getScaledChartPoints(points, {
@@ -193,7 +213,8 @@ function Sparkline({ points, tone }: { points: number[]; tone: ChartTone }) {
         stroke={palette.stroke}
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth="2"
+        strokeWidth="2.5"
+        filter="url(#sparklineGlow)"
       />
     </svg>
   );
@@ -247,16 +268,27 @@ function ActivityChart({
   const baselineY = height - paddingBottom;
 
   return (
-    <svg aria-hidden="true" className={styles.activityChart} viewBox={`0 0 ${width} ${height}`}>
+    <svg
+      aria-label="Platform activity chart"
+      className={styles.activityChart}
+      role="img"
+      viewBox={`0 0 ${width} ${height}`}
+    >
+      <title>
+        Platform activity. Hover each period for challenge, solution benchmark, and AI event counts.
+      </title>
       <defs>
         <linearGradient id="activityGoldFill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#CBA344" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#CBA344" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="#E8A020" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#E8A020" stopOpacity="0.0" />
         </linearGradient>
         <linearGradient id="activityGreenFill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#4A9D5C" stopOpacity="0.16" />
-          <stop offset="100%" stopColor="#4A9D5C" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="#4A9D5C" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#4A9D5C" stopOpacity="0.0" />
         </linearGradient>
+        <filter id="lineShadow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="rgba(0,0,0,0.15)" />
+        </filter>
       </defs>
 
       {gridValues.map((ratio) => {
@@ -293,6 +325,8 @@ function ActivityChart({
       <path
         className={styles.activityLineGold}
         d={buildSmoothPath(currentPoints)}
+        filter="url(#lineShadow)"
+        strokeWidth="3"
       />
       <path
         className={styles.activityLinePrevious}
@@ -301,16 +335,33 @@ function ActivityChart({
       <path
         className={styles.activityLineGreen}
         d={buildSmoothPath(signalPoints)}
+        filter="url(#lineShadow)"
+        strokeWidth="3"
       />
 
       {points.map((point, index) => {
         const challenge = currentPoints[index]!;
         const signal = signalPoints[index]!;
+        const previous = previousPoints[index]!;
         const labelX = challenge.x;
+        const periodLabel = `${point.label}: ${point.thisWeek} challenges, ${point.previous} solution benchmark, ${point.aiEvents} AI events`;
+        const hitboxWidth = Math.max(
+          36,
+          (width - paddingLeft - paddingRight) / Math.max(points.length, 1),
+        );
 
         return (
           <g key={point.label}>
+            <title>{periodLabel}</title>
+            <rect
+              className={styles.chartHitbox}
+              height={height - paddingTop - paddingBottom}
+              width={hitboxWidth}
+              x={Math.max(paddingLeft, labelX - hitboxWidth / 2)}
+              y={paddingTop}
+            />
             <circle className={styles.activityDotGold} cx={challenge.x} cy={challenge.y} r="2.4" />
+            <circle className={styles.activityDotPrevious} cx={previous.x} cy={previous.y} r="2" />
             <circle className={styles.activityDotGreen} cx={signal.x} cy={signal.y} r="2.2" />
             <text className={styles.activityLabel} textAnchor="middle" x={labelX} y={height - 4}>
               {point.label}
@@ -324,10 +375,12 @@ function ActivityChart({
 
 function MiniBarChart({
   highlightLast = false,
+  labelPrefix = "Bucket",
   points,
   tone,
 }: {
   highlightLast?: boolean;
+  labelPrefix?: string;
   points: number[];
   tone: Exclude<ChartTone, "red">;
 }) {
@@ -339,7 +392,13 @@ function MiniBarChart({
   const barWidth = width / Math.max(series.length, 1) - 3;
 
   return (
-    <svg aria-hidden="true" className={styles.miniBarChart} viewBox={`0 0 ${width} ${height}`}>
+    <svg
+      aria-label={`${labelPrefix} bar chart`}
+      className={styles.miniBarChart}
+      role="img"
+      viewBox={`0 0 ${width} ${height}`}
+    >
+      <title>{`${labelPrefix} values: ${series.join(", ")}`}</title>
       {series.map((value, index) => {
         const barHeight = maxValue === 0 ? 0 : (value / maxValue) * (height - 4);
         const x = index * (barWidth + 3);
@@ -359,7 +418,9 @@ function MiniBarChart({
             width={Math.max(barWidth, 4)}
             x={x}
             y={Math.min(y, height - 8)}
-          />
+          >
+            <title>{`${labelPrefix} ${index + 1}: ${value}`}</title>
+          </rect>
         );
       })}
     </svg>
@@ -374,6 +435,11 @@ function CompletionRing({ percent }: { percent: number }) {
   return (
     <div className={styles.ringWrap}>
       <svg aria-hidden="true" className={styles.ring} viewBox="0 0 36 36">
+        <defs>
+          <filter id="ringGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="var(--gold)" floodOpacity="0.3" />
+          </filter>
+        </defs>
         <circle className={styles.ringTrack} cx="18" cy="18" fill="none" r={radius} />
         <circle
           className={styles.ringProgress}
@@ -382,6 +448,7 @@ function CompletionRing({ percent }: { percent: number }) {
           fill="none"
           r={radius}
           strokeDasharray={dashArray}
+          filter="url(#ringGlow)"
         />
       </svg>
       <span className={styles.ringLabel}>{percent}%</span>
@@ -398,49 +465,68 @@ function SectorDonut({
     return <div className={styles.donutEmpty} />;
   }
 
-  const colorMap: Record<(typeof segments)[number]["tone"], string> = {
-    blue: "#4F98FF",
-    gold: "#CBA344",
-    green: "#4A9D5C",
-    muted: "#9EA2A9",
-    red: "#D83731",
-    teal: "#00ABEB",
-  };
-  const gradient = segments
-    .reduce<{ current: number; stops: string[] }>(
-      (accumulator, segment) => {
-        const share = Math.max(Number.parseInt(segment.share.replace("%", ""), 10), 0);
-        const start = accumulator.current;
-        const end = start + share;
+  const radius = 43;
+  const circumference = 2 * Math.PI * radius;
+  const total = Math.max(
+    segments.reduce((sum, segment) => sum + segment.value, 0),
+    1,
+  );
+  const arcSegments = segments.reduce<
+    Array<{
+      dashOffset: number;
+      length: number;
+      segment: (typeof segments)[number];
+    }>
+  >((items, segment) => {
+    const previousOffset = items.reduce((sum, item) => sum + item.length, 0);
+    const length = (segment.value / total) * circumference;
 
-        return {
-          current: end,
-          stops: [...accumulator.stops, `${colorMap[segment.tone]} ${start}% ${end}%`],
-        };
+    return [
+      ...items,
+      {
+        dashOffset: -previousOffset,
+        length,
+        segment,
       },
-      { current: 0, stops: [] },
-    )
-    .stops.join(", ");
+    ];
+  }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className={styles.donut}
-      style={{ background: `conic-gradient(${gradient})` }}
-    >
-      <div className={styles.donutInner} />
-    </div>
+    <svg aria-label="Sector distribution chart" className={styles.donut} role="img" viewBox="0 0 116 116">
+      <title>Sector distribution. Hover each arc or click the legend for sector detail.</title>
+      <circle className={styles.donutTrack} cx="58" cy="58" r={radius} />
+      {arcSegments.map(({ dashOffset, length, segment }) => {
+        return (
+          <circle
+            className={styles.donutSegment}
+            cx="58"
+            cy="58"
+            key={segment.label}
+            r={radius}
+            stroke={segment.color}
+            strokeDasharray={`${length} ${circumference - length}`}
+            strokeDashoffset={dashOffset}
+          >
+            <title>
+              {segment.label}: {segment.total} records, {segment.share}
+            </title>
+          </circle>
+        );
+      })}
+      <circle className={styles.donutHole} cx="58" cy="58" r="26" />
+    </svg>
   );
 }
 
 function getSectorLegendLabel(label: string) {
   const shortLabelMap: Record<string, string> = {
-    "Construction & Infrastructure": "Construction",
-    "Energy & Utilities": "Energy",
-    "Finance & Banking": "Finance",
-    "Logistics & Supply Chain": "Logistics",
-    "Police & Civil Defense": "Civil Defense",
-    "Solar & Energy": "Solar",
+    "Ministry of Education": "Ministry",
+    "Public Schools (K-12)": "Public Schools",
+    "Private Schools (K-12)": "Private Schools",
+    "Universities & HE": "Universities",
+    "Research Institutions": "Research",
+    "EdTech Providers": "EdTech",
+    "Foundations & NGOs": "Foundations",
   };
 
   if (shortLabelMap[label]) {
@@ -554,7 +640,13 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
                             : styles.chartLegendBlue,
                       )}
                     />
-                    <span>{item.label}</span>
+                    <span>
+                      {item.label === "This week"
+                        ? "Challenges"
+                        : item.label === "Previous"
+                          ? "Solutions benchmark"
+                          : item.label}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -622,11 +714,19 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
               <span className={styles.liveBadge}>● LIVE</span>
             </div>
             <div className={styles.liveValue}>{analytics.liveUsersCard.total}</div>
-            <MiniBarChart highlightLast points={analytics.liveUsersCard.points} tone="gold" />
+            <MiniBarChart
+              highlightLast
+              labelPrefix="Active user interval"
+              points={analytics.liveUsersCard.points}
+              tone="gold"
+            />
             <div className={styles.regionList}>
               {analytics.liveUsersCard.regions.map((region) => (
                 <div className={styles.regionRow} key={region.label}>
-                  <span>{region.label}</span>
+                  <span>
+                    {region.label}
+                    <small>{region.note}</small>
+                  </span>
                   <span
                     className={cx(
                       styles.regionValue,
@@ -648,10 +748,15 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
             <div className={styles.cardHeader}>
               <div className={styles.cardTitle}>Weekly Sessions</div>
             </div>
-            <MiniBarChart points={analytics.weeklySessionsCard.points} tone="green" />
+            <MiniBarChart
+              labelPrefix="Weekly session"
+              points={analytics.weeklySessionsCard.points}
+              tone="green"
+            />
             <div className={styles.sessionsSummary}>
               <div className={styles.sessionsRate}>{analytics.weeklySessionsCard.completionRate}</div>
               <div className={styles.sessionsNote}>{analytics.weeklySessionsCard.note}</div>
+              <div className={styles.sessionsDetail}>{analytics.weeklySessionsCard.summary}</div>
             </div>
           </article>
         </div>
@@ -667,30 +772,29 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
               <SectorDonut segments={analytics.sectorDonut.segments} />
               <div className={styles.legend}>
                 {analytics.sectorDonut.segments.map((segment) => (
-                  <div className={styles.legendItem} key={segment.label}>
+                  <Link
+                    className={cx(
+                      styles.legendItem,
+                      segment.sectorSlug && analytics.filters.sectorSlug === segment.sectorSlug && styles.legendItemActive,
+                    )}
+                    href={
+                      segment.sectorSlug
+                        ? buildSectorDetailHref(analytics.filters.range, segment.sectorSlug)
+                        : "/analytics"
+                    }
+                    key={segment.label}
+                  >
                     <div className={styles.legendLabelWrap}>
                       <span
-                        className={cx(
-                          styles.legendDot,
-                          segment.tone === "gold"
-                            ? styles.summaryGold
-                            : segment.tone === "green"
-                              ? styles.summaryGreen
-                              : segment.tone === "blue"
-                                ? styles.summaryBlue
-                                : segment.tone === "teal"
-                                  ? styles.summaryTeal
-                                  : segment.tone === "muted"
-                                    ? styles.summaryMuted
-                                    : styles.summaryRed,
-                        )}
+                        className={styles.legendDot}
+                        style={{ backgroundColor: segment.color }}
                       />
                       <span className={styles.legendLabel} title={segment.label}>
                         {getSectorLegendLabel(segment.label)}
                       </span>
                     </div>
                     <span className={styles.legendValue}>{segment.share}</span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -701,7 +805,7 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
 
         <article className={styles.card}>
           <div className={styles.cardHeader}>
-            <div className={styles.cardTitle}>Geographic Reach</div>
+            <div className={styles.cardTitle}>UAE Institution Footprint</div>
           </div>
           {analytics.geographyRows.length > 0 ? (
             <div className={styles.geoGrid}>
@@ -710,27 +814,16 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
                   <div className={styles.geoLabel}>{row.label}</div>
                   <div className={styles.geoTrack}>
                     <div
-                      className={cx(
-                        styles.geoFill,
-                        row.tone === "gold"
-                          ? styles.summaryGold
-                          : row.tone === "green"
-                            ? styles.summaryGreen
-                            : row.tone === "blue"
-                              ? styles.summaryBlue
-                              : row.tone === "teal"
-                                ? styles.summaryTeal
-                                : styles.summaryMuted,
-                      )}
-                      style={{ width: row.width }}
+                      className={styles.geoFill}
+                      style={{ backgroundColor: row.color, width: row.width }}
                     />
                   </div>
-                  <div className={styles.geoValue}>{row.total}</div>
+                  <div className={styles.geoValue} title={row.note}>{row.total}</div>
                 </div>
               ))}
             </div>
           ) : (
-            <p className={styles.note}>Public company footprint will appear here once company profiles are available.</p>
+            <p className={styles.note}>Public institution footprint will appear here once institution profiles are available.</p>
           )}
         </article>
 
@@ -833,6 +926,57 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
           )}
         </article>
       </section>
+
+      {analytics.detailPanel && (
+        <section className={styles.detailPanel}>
+          <div className={styles.detailHeader}>
+            <div>
+              <div className={styles.cardTitle}>{analytics.detailPanel.title}</div>
+              <div className={styles.cardSubtitle}>{analytics.detailPanel.subtitle}</div>
+            </div>
+            <Link className={styles.tab} href={rangeHrefMap[analytics.filters.range]}>
+              Clear detail
+            </Link>
+          </div>
+          <div className={styles.detailStats}>
+            {analytics.detailPanel.stats.map((stat) => (
+              <div className={styles.detailStat} key={stat.label}>
+                <span>{stat.value}</span>
+                <small>{stat.label}</small>
+              </div>
+            ))}
+          </div>
+          <div className={styles.detailGrid}>
+            <div>
+              <div className={styles.detailColumnTitle}>Challenges</div>
+              {analytics.detailPanel.challenges.map((item) => (
+                <Link className={styles.detailItem} href={item.href as Route} key={item.href}>
+                  <span>{item.label}</span>
+                  <small>{item.meta}</small>
+                </Link>
+              ))}
+            </div>
+            <div>
+              <div className={styles.detailColumnTitle}>Solutions</div>
+              {analytics.detailPanel.solutions.map((item) => (
+                <Link className={styles.detailItem} href={item.href as Route} key={item.href}>
+                  <span>{item.label}</span>
+                  <small>{item.meta}</small>
+                </Link>
+              ))}
+            </div>
+            <div>
+              <div className={styles.detailColumnTitle}>Institutions</div>
+              {analytics.detailPanel.institutions.map((item) => (
+                <Link className={styles.detailItem} href={item.href as Route} key={item.href}>
+                  <span>{item.label}</span>
+                  <small>{item.meta}</small>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

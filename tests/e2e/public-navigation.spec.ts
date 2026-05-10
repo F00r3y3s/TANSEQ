@@ -6,7 +6,7 @@ test("public discovery routes stay navigable from the shared shell", async ({
   await page.goto("/");
 
   await expect(
-    page.getByRole("heading", { name: /Where Industry/i }),
+    page.getByRole("heading", { name: /Where Education/i }),
   ).toBeVisible();
 
   await page.getByLabel("Browse Challenges").click();
@@ -30,7 +30,7 @@ test("public discovery routes stay navigable from the shared shell", async ({
   await page.getByLabel("Analytics").click();
   await expect(page).toHaveURL(/\/analytics$/);
   await expect(
-    page.getByRole("heading", { name: "Platform Analytics" }),
+    page.getByRole("heading", { name: "Platform Intelligence" }),
   ).toBeVisible();
 });
 
@@ -43,10 +43,10 @@ test("the top-bar discovery search routes into challenge browse", async ({
     name: "Search published challenges",
   });
 
-  await search.fill("interoperability");
+  await search.fill("attendance");
   await search.press("Enter");
 
-  await expect(page).toHaveURL(/\/challenges\?q=interoperability/);
+  await expect(page).toHaveURL(/\/challenges\?q=attendance/);
   await expect(
     page.getByRole("heading", { name: "Browse Challenges" }),
   ).toBeVisible();

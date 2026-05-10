@@ -127,6 +127,11 @@ create table public.company_profiles (
   country_code text,
   city text,
   logo_path text,
+  institution_type text,
+  active_since text,
+  privacy_level text,
+  sector_focus text,
+  icon_key text,
   is_public boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

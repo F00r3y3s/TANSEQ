@@ -8,7 +8,7 @@ import { readSupabasePublicEnvironment } from "@/config/env";
 import { getCurrentViewer } from "@/lib/auth/server";
 import { collectAiCitationRecordIds, normalizeAiMessageCitations } from "@/lib/ai/citations";
 import type { AiConversationTranscriptTurn, AiEvidenceMatch } from "@/lib/ai/contracts";
-import { resolveNasqAiProvider } from "@/lib/ai/provider";
+import { resolveTanseqAiProvider } from "@/lib/ai/provider";
 import { createDraftAssistInput } from "@/lib/ai/retrieval";
 import {
   buildAiRetrievalDocuments,
@@ -221,7 +221,7 @@ export async function createChallengeDraftFromConversationAction(formData: FormD
       supabase,
     });
     const sectors = await loadSectorOptions(supabase);
-    const provider = resolveNasqAiProvider();
+    const provider = resolveTanseqAiProvider();
     const input = await createDraftAssistInput({
       conversationId,
       conversationTitle:

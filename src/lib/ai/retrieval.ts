@@ -11,7 +11,7 @@ import type {
   AiEvidenceMatch,
   AiRetrievalDocument,
 } from "@/lib/ai/contracts";
-import type { NasqAiProvider } from "@/lib/ai/provider";
+import type { TanseqAiProvider } from "@/lib/ai/provider";
 
 function normalizeText(value: string | null | undefined) {
   return value?.trim().replace(/\s+/g, " ") ?? "";
@@ -194,7 +194,7 @@ export async function selectAiEvidenceMatches({
   documents: AiRetrievalDocument[];
   maxResults?: number;
   prompt: string;
-  provider: NasqAiProvider;
+  provider: TanseqAiProvider;
 }) {
   if (documents.length === 0) {
     return [] as AiEvidenceMatch[];
@@ -257,7 +257,7 @@ export async function createDraftAssistInput({
   conversationId: string;
   conversationTitle: string;
   evidence: AiEvidenceMatch[];
-  provider: NasqAiProvider;
+  provider: TanseqAiProvider;
   sectors: Pick<PublicSectorRecord, "description" | "id" | "name" | "slug">[];
   transcript: AiConversationTranscriptTurn[];
 }): Promise<ChallengeSubmissionInput> {

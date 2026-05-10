@@ -88,7 +88,7 @@ export function ChallengeEditorForm({
       <input name="anonymityMode" type="hidden" value={formValues.anonymityMode} />
 
       <div className={shell.fieldGroup}>
-        <FieldLabel htmlFor="sectorId">Industry Sector</FieldLabel>
+        <FieldLabel htmlFor="sectorId">Education Sector</FieldLabel>
         <SelectField
           disabled={isDisabled}
           id="sectorId"

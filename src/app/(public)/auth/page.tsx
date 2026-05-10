@@ -66,7 +66,7 @@ export default async function AuthPage({
           tone: mode === "signup" ? "gold" : "teal",
         },
       ]}
-      description="Create or access a NASQ account to enter protected member and admin workflows. Public discovery remains available without signing in, while challenge submission and solution publishing stay gated behind verified company membership."
+      description="Create or access a TANSEQ account to enter protected member and admin workflows. Public discovery remains available without signing in, while challenge submission and solution publishing stay gated behind verified institutional membership."
       eyebrow="Member Access"
       title={mode === "signup" ? "Create Your Account" : "Sign In to Continue"}
     >

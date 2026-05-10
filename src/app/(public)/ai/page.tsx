@@ -102,7 +102,7 @@ export default async function AiPage({ searchParams }: AiPageProps) {
                 <div className={shell.chatAvatar}>AI</div>
                 <div className={`${shell.messageBubble} ${shell.messageAi}`}>
                   <div className={styles.messageMeta}>
-                    <span>NASQ AI</span>
+                    <span>TANSEQ AI</span>
                     <span>{data.viewerModeLabel}</span>
                   </div>
                   <p className={styles.messageBody}>

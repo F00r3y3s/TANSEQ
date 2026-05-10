@@ -5,7 +5,7 @@ import {
   mapPublicChallengeRow,
   mapPublicSolutionRow,
 } from "@/lib/data/public-record-mappers";
-import { resolveNasqAiProvider } from "@/lib/ai/provider";
+import { resolveTanseqAiProvider } from "@/lib/ai/provider";
 import {
   buildAiRetrievalDocuments,
   selectAiEvidenceMatches,
@@ -68,7 +68,7 @@ export async function generateGroundedAiTurn({
   prompt: string;
   supabase: ServerSupabaseClient;
 }): Promise<GroundedAiTurnResult> {
-  const provider = resolveNasqAiProvider();
+  const provider = resolveTanseqAiProvider();
   const documents = await loadAiCorpus(supabase);
   const evidence = await selectAiEvidenceMatches({
     documents,

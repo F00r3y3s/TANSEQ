@@ -109,19 +109,13 @@ describe("domain contracts", () => {
 
   it("captures the governed sector taxonomy that later seeds must materialize", () => {
     expect(requiredSectorNames).toEqual([
-      "Oil & Gas",
-      "Energy & Utilities",
-      "Construction & Infrastructure",
-      "Healthcare",
-      "Finance & Banking",
-      "Logistics & Supply Chain",
-      "Manufacturing",
-      "Technology",
-      "Tourism & Hospitality",
-      "Education",
-      "Police & Civil Defense",
-      "Aviation",
-      "Solar & Energy",
+      "Ministry of Education",
+      "Public Schools (K-12)",
+      "Private Schools (K-12)",
+      "Universities & HE",
+      "Research Institutions",
+      "EdTech Providers",
+      "Foundations & NGOs",
     ]);
   });
 

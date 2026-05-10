@@ -8,28 +8,20 @@ import {
 
 const sectors = [
   {
-    description: "Energy production and field operations.",
+    description: "Government school operational challenges.",
     displayOrder: 1,
-    iconKey: "oil-gas",
-    id: "sector-oil",
-    name: "Oil & Gas",
-    slug: "oil-gas",
+    iconKey: "school",
+    id: "public-schools",
+    name: "Public Schools (K-12)",
+    slug: "public-schools",
   },
   {
-    description: "Hospital and care-delivery systems.",
+    description: "University student success and research.",
     displayOrder: 4,
-    iconKey: "healthcare",
-    id: "sector-health",
-    name: "Healthcare",
-    slug: "healthcare",
-  },
-  {
-    description: "Aviation operations and passenger systems.",
-    displayOrder: 12,
-    iconKey: "aviation",
-    id: "sector-aviation",
-    name: "Aviation",
-    slug: "aviation",
+    iconKey: "graduation-cap",
+    id: "universities-he",
+    name: "Universities & HE",
+    slug: "universities-he",
   },
 ];
 
@@ -38,17 +30,17 @@ const sectorActivity = [
     latestPublicationAt: "2026-04-06T08:00:00.000Z",
     publishedChallengeCount: 4,
     publishedSolutionCount: 3,
-    sectorId: "sector-oil",
-    sectorName: "Oil & Gas",
-    sectorSlug: "oil-gas",
+    sectorId: "public-schools",
+    sectorName: "Public Schools (K-12)",
+    sectorSlug: "public-schools",
   },
   {
     latestPublicationAt: "2026-04-05T08:00:00.000Z",
     publishedChallengeCount: 2,
     publishedSolutionCount: 1,
-    sectorId: "sector-health",
-    sectorName: "Healthcare",
-    sectorSlug: "healthcare",
+    sectorId: "universities-he",
+    sectorName: "Universities & HE",
+    sectorSlug: "universities-he",
   },
 ];
 
@@ -56,20 +48,20 @@ const challenges = [
   {
     anonymityMode: "named" as const,
     companyLogoPath: null,
-    companyName: "ADNOC Group",
-    companySlug: "adnoc-group",
-    geographyLabel: "Global",
+    companyName: "Emirates Schools Establishment",
+    companySlug: "ese",
+    geographyLabel: "UAE",
     id: "challenge-1",
     linkedSolutionCount: 3,
-    problemStatement: "Corrosion challenge.",
+    problemStatement: "Attendance risk signals arrive too late for school teams.",
     publishedAt: "2026-04-06T08:00:00.000Z",
-    sectorId: "sector-oil",
-    sectorName: "Oil & Gas",
-    sectorSlug: "oil-gas",
-    slug: "pipeline-corrosion",
+    sectorId: "public-schools",
+    sectorName: "Public Schools (K-12)",
+    sectorSlug: "public-schools",
+    slug: "absenteeism-prediction-public-schools",
     status: "published" as const,
-    summary: "Inspection costs are high in subsea environments.",
-    title: "Pipeline Corrosion",
+    summary: "Attendance support teams need earlier risk visibility.",
+    title: "Absenteeism Prediction in Public Schools",
   },
   {
     anonymityMode: "anonymous" as const,
@@ -79,15 +71,15 @@ const challenges = [
     geographyLabel: "UAE",
     id: "challenge-2",
     linkedSolutionCount: 0,
-    problemStatement: "Interoperability challenge.",
+    problemStatement: "First-year students need earlier academic and belonging support.",
     publishedAt: "2026-04-05T08:00:00.000Z",
-    sectorId: "sector-health",
-    sectorName: "Healthcare",
-    sectorSlug: "healthcare",
-    slug: "hospital-interoperability",
+    sectorId: "universities-he",
+    sectorName: "Universities & HE",
+    sectorSlug: "universities-he",
+    slug: "first-year-dropout-risk",
     status: "published" as const,
-    summary: "Fragmented records delay care.",
-    title: "Hospital Interoperability",
+    summary: "Advisors need earlier risk signals.",
+    title: "First-Year Dropout Risk",
   },
 ];
 
@@ -96,15 +88,15 @@ describe("public challenges browse data", () => {
     expect(
       normalizePublicChallengesBrowseFilters({
         page: ["3", "4"],
-        q: "  pipeline, corrosion  ",
-        sector: "oil-gas",
+        q: "  absenteeism, prediction  ",
+        sector: "public-schools",
         sort: "matches",
         status: "open",
       }),
     ).toEqual({
       page: 3,
-      query: "pipeline corrosion",
-      sectorSlug: "oil-gas",
+      query: "absenteeism prediction",
+      sectorSlug: "public-schools",
       sort: "matches",
       status: "open",
     });
@@ -130,8 +122,8 @@ describe("public challenges browse data", () => {
     const viewModel = buildPublicChallengesBrowseViewModel({
       filters: {
         page: 2,
-        query: "pipeline",
-        sectorSlug: "oil-gas",
+        query: "absenteeism",
+        sectorSlug: "public-schools",
         sort: "matches",
         status: "solved",
       },
@@ -149,7 +141,7 @@ describe("public challenges browse data", () => {
     expect(viewModel.resultSummary).toContain(`Showing ${PAGE_SIZE + 1}-${PAGE_SIZE + 1} of ${PAGE_SIZE + 1}`);
     expect(viewModel.quickFilters[1]).toMatchObject({
       active: true,
-      label: "Oil & Gas",
+      label: "Public Schools (K-12)",
       resultCount: 4,
     });
     expect(viewModel.statusOptions).toEqual([
@@ -158,13 +150,13 @@ describe("public challenges browse data", () => {
       { active: true, label: "Solved Only", value: "solved" },
     ]);
     expect(viewModel.cards[0]).toMatchObject({
-      companyLabel: "ADNOC Group",
-      href: "/challenges/pipeline-corrosion",
+      companyLabel: "Emirates Schools Establishment",
+      href: "/challenges/absenteeism-prediction-public-schools",
       statusLabel: "Solved",
     });
     expect(viewModel.cards[1]).toMatchObject({
       anonymous: true,
-      href: "/challenges/hospital-interoperability",
+      href: "/challenges/first-year-dropout-risk",
       statusLabel: "Open",
     });
     expect(viewModel.pagination).toMatchObject({
@@ -174,11 +166,11 @@ describe("public challenges browse data", () => {
       pageCount: 2,
     });
     expect(viewModel.pagination.previousHref).toBe(
-      "/challenges?q=pipeline&sector=oil-gas&sort=matches&status=solved",
+      "/challenges?q=absenteeism&sector=public-schools&sort=matches&status=solved",
     );
     expect(viewModel.stats[1]).toMatchObject({
       label: "Governed Sectors",
-      value: "3",
+      value: "2",
     });
     expect(viewModel.stats[2]).toMatchObject({
       label: "Challenge Status",
@@ -190,8 +182,8 @@ describe("public challenges browse data", () => {
     const viewModel = buildPublicChallengesBrowseViewModel({
       filters: {
         page: 1,
-        query: "solar",
-        sectorSlug: "aviation",
+        query: "transport",
+        sectorSlug: "universities-he",
         sort: "latest",
         status: "open",
       },
@@ -230,7 +222,7 @@ describe("public challenges browse data", () => {
     });
 
     expect(viewModel.state).toBe("setup");
-    expect(viewModel.sectorOptions).toHaveLength(13);
+    expect(viewModel.sectorOptions).toHaveLength(7);
     expect(viewModel.supportingText).toContain("Connect NEXT_PUBLIC_SUPABASE_URL");
   });
 });

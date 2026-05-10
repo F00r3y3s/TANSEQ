@@ -129,7 +129,7 @@ export function SectorGovernanceForm({
               iconKey: event.target.value,
             }))
           }
-          placeholder="oil-gas, healthcare, logistics..."
+          placeholder="public-schools, universities-he, edtech-providers..."
           value={formValues.iconKey}
         />
       </div>

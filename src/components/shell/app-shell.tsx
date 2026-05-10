@@ -71,7 +71,7 @@ export function AppShell({ children, viewer }: AppShellProps) {
 
       <aside className={styles.sidebar}>
         <Link className={styles.logo} href="/">
-          NQ
+          TQ
         </Link>
         <nav aria-label="Primary navigation" className={styles.nav}>
           {primaryNavigation.map((item) => {
@@ -103,7 +103,7 @@ export function AppShell({ children, viewer }: AppShellProps) {
       <div className={styles.main}>
         <header className={styles.topbar}>
           <Link className={styles.brand} href="/">
-            NASQ <span>NACIRE</span>
+            TANSEQ <span>Education</span>
           </Link>
 
           <form action="/challenges" className={styles.search} role="search">

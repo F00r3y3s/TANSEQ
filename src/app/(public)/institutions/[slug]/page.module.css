@@ -1,0 +1,235 @@
+.page {
+  display: block;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.identityRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.logoMark {
+  display: grid;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border: 1px solid rgba(27, 58, 107, 0.16);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(27, 58, 107, 0.11), rgba(232, 160, 32, 0.14));
+  color: var(--blue);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.typeBadge,
+.privacyBadge {
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 5px 8px;
+  text-transform: uppercase;
+}
+
+.typeBadge {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+
+.privacyBadge {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.title {
+  margin: 0;
+  color: var(--t1);
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: var(--t2);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 8px 0 0;
+  max-width: 800px;
+}
+
+.meta {
+  display: flex;
+  flex: 0 0 220px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metaItem {
+  border: 1px solid var(--bdr);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--t2);
+  font-size: 0.82rem;
+  padding: 10px 12px;
+}
+
+.websiteLink {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.websiteLink:hover {
+  text-decoration: underline;
+}
+
+.profileBand {
+  border: 1px solid rgba(232, 160, 32, 0.28);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(232, 160, 32, 0.08), rgba(27, 58, 107, 0.04)), var(--white);
+  margin-bottom: 22px;
+  padding: 16px 18px;
+}
+
+.bandLabel {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.profileBand p {
+  color: var(--t1);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--bdr);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  padding: 20px;
+}
+
+.statValue {
+  color: var(--gold);
+  font-family: var(--font-mono), monospace;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.statLabel {
+  color: var(--t3);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.activityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.section {
+  border: 1px solid var(--bdr);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  padding: 18px;
+}
+
+.sectionTitle {
+  margin: 0 0 14px;
+  color: var(--t1);
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.recordList {
+  display: grid;
+  gap: 10px;
+}
+
+.recordItem {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--bdr);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.recordItem:hover {
+  border-color: rgba(27, 58, 107, 0.32);
+  transform: translateY(-1px);
+}
+
+.recordTitle {
+  color: var(--t1);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.recordMeta {
+  color: var(--t2);
+  font-size: 0.76rem;
+  text-transform: capitalize;
+}
+
+.emptyState {
+  color: var(--t3);
+  font-size: 0.86rem;
+  margin: 0;
+  padding: 8px 0;
+}
+
+@media (max-width: 860px) {
+  .header,
+  .identityRow {
+    flex-direction: column;
+  }
+
+  .meta {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .statsGrid,
+  .activityGrid {
+    grid-template-columns: 1fr;
+  }
+}

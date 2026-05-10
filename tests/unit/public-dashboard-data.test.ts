@@ -150,7 +150,7 @@ describe("public dashboard data", () => {
     });
     expect(viewModel.recentChallenges[0]?.meta).toEqual([
       { icon: "💡", value: "0" },
-      { icon: "⏱", value: "Yesterday" },
+      { icon: "⏱", value: "Apr 6" },
       { icon: "📍", value: "UAE" },
     ]);
     expect(viewModel.recentSolutions[0]).toMatchObject({

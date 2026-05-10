@@ -8,20 +8,20 @@ import {
 
 const sectors = [
   {
-    description: "Energy production and field operations.",
+    description: "Government school operational challenges.",
     displayOrder: 1,
-    iconKey: "oil-gas",
-    id: "sector-oil",
-    name: "Oil & Gas",
-    slug: "oil-gas",
+    iconKey: "school",
+    id: "public-schools",
+    name: "Public Schools (K-12)",
+    slug: "public-schools",
   },
   {
-    description: "Hospital and care-delivery systems.",
+    description: "University student success and research.",
     displayOrder: 4,
-    iconKey: "healthcare",
-    id: "sector-health",
-    name: "Healthcare",
-    slug: "healthcare",
+    iconKey: "graduation-cap",
+    id: "universities-he",
+    name: "Universities & HE",
+    slug: "universities-he",
   },
 ];
 
@@ -30,17 +30,17 @@ const sectorActivity = [
     latestPublicationAt: "2026-04-06T08:00:00.000Z",
     publishedChallengeCount: 4,
     publishedSolutionCount: 3,
-    sectorId: "sector-oil",
-    sectorName: "Oil & Gas",
-    sectorSlug: "oil-gas",
+    sectorId: "public-schools",
+    sectorName: "Public Schools (K-12)",
+    sectorSlug: "public-schools",
   },
   {
     latestPublicationAt: "2026-04-05T08:00:00.000Z",
     publishedChallengeCount: 2,
     publishedSolutionCount: 1,
-    sectorId: "sector-health",
-    sectorName: "Healthcare",
-    sectorSlug: "healthcare",
+    sectorId: "universities-he",
+    sectorName: "Universities & HE",
+    sectorSlug: "universities-he",
   },
 ];
 
@@ -54,35 +54,35 @@ const solutions = [
     coverageLabel: "Global",
     id: "solution-1",
     linkedChallengeCount: 3,
-    offeringDescription: "Autonomous underwater diagnostics with anomaly scoring.",
+    offeringDescription: "Attendance-risk forecasting with counselor workflows and intervention tracking.",
     publishedAt: "2026-04-06T09:00:00.000Z",
-    sectorId: "sector-oil",
-    sectorName: "Oil & Gas",
-    sectorSlug: "oil-gas",
-    slug: "subsea-corrosion-mapping",
+    sectorId: "public-schools",
+    sectorName: "Public Schools (K-12)",
+    sectorSlug: "public-schools",
+    slug: "predictive-absenteeism-dashboard",
     status: "published" as const,
-    summary: "Autonomous mapping stack for early subsea corrosion detection.",
-    title: "Subsea Corrosion Mapping",
+    summary: "Predictive attendance dashboard for earlier school support.",
+    title: "Predictive Absenteeism Dashboard",
     voteCount: 47,
   },
   {
     accessModel: "contact" as const,
     companyId: "company-2",
     companyLogoPath: null,
-    companyName: "MedTech Arabia",
-    companySlug: "medtech-arabia",
+    companyName: "Khalifa University",
+    companySlug: "khalifa-university",
     coverageLabel: "UAE",
     id: "solution-2",
     linkedChallengeCount: 1,
-    offeringDescription: "FHIR middleware with consent-aware patient data exchange.",
+    offeringDescription: "Student success triage model combining academic, advising, and engagement signals.",
     publishedAt: "2026-04-05T09:00:00.000Z",
-    sectorId: "sector-health",
-    sectorName: "Healthcare",
-    sectorSlug: "healthcare",
-    slug: "fhir-exchange-platform",
+    sectorId: "universities-he",
+    sectorName: "Universities & HE",
+    sectorSlug: "universities-he",
+    slug: "first-year-success-triage",
     status: "published" as const,
-    summary: "FHIR middleware with consent-aware patient data exchange.",
-    title: "FHIR Exchange Platform",
+    summary: "Early-warning triage for first-year student success.",
+    title: "First-Year Success Triage",
     voteCount: 31,
   },
 ];
@@ -93,15 +93,15 @@ describe("public solutions browse data", () => {
       normalizePublicSolutionsBrowseFilters({
         access: "free",
         page: ["3", "4"],
-        q: "  pipeline, corrosion  ",
-        sector: "oil-gas",
+        q: "  absenteeism, prediction  ",
+        sector: "public-schools",
         sort: "votes",
       }),
     ).toEqual({
       accessModel: "free",
       page: 3,
-      query: "pipeline corrosion",
-      sectorSlug: "oil-gas",
+      query: "absenteeism prediction",
+      sectorSlug: "public-schools",
       sort: "votes",
     });
 
@@ -127,8 +127,8 @@ describe("public solutions browse data", () => {
       filters: {
         accessModel: "free",
         page: 2,
-        query: "pipeline",
-        sectorSlug: "oil-gas",
+        query: "absenteeism",
+        sectorSlug: "public-schools",
         sort: "votes",
       },
       generatedAt: "2026-04-06T12:00:00.000Z",
@@ -146,11 +146,11 @@ describe("public solutions browse data", () => {
     expect(viewModel.resultSummary).toContain(`Showing ${PAGE_SIZE + 1}-${PAGE_SIZE + 1} of ${PAGE_SIZE + 1}`);
     expect(viewModel.quickFilters[1]).toMatchObject({
       active: true,
-      label: "Oil & Gas",
+      label: "Public Schools (K-12)",
       resultCount: 3,
     });
     expect(viewModel.cards[0]).toMatchObject({
-      href: "/solutions/subsea-corrosion-mapping",
+      href: "/solutions/predictive-absenteeism-dashboard",
       publicationLabel: "Free Solution",
       regionLabel: "Global · TechSolutions UAE",
       votes: 47,
@@ -162,7 +162,7 @@ describe("public solutions browse data", () => {
       pageCount: 2,
     });
     expect(viewModel.pagination.previousHref).toBe(
-      "/solutions?q=pipeline&sector=oil-gas&access=free&sort=votes",
+      "/solutions?q=absenteeism&sector=public-schools&access=free&sort=votes",
     );
     expect(viewModel.stats[1]).toMatchObject({
       label: "Public Providers",
@@ -175,8 +175,8 @@ describe("public solutions browse data", () => {
       filters: {
         accessModel: "paid",
         page: 1,
-        query: "solar",
-        sectorSlug: "healthcare",
+        query: "transport",
+        sectorSlug: "universities-he",
         sort: "latest",
       },
       generatedAt: "2026-04-06T12:00:00.000Z",
@@ -216,7 +216,7 @@ describe("public solutions browse data", () => {
     });
 
     expect(viewModel.state).toBe("setup");
-    expect(viewModel.sectorOptions).toHaveLength(13);
+    expect(viewModel.sectorOptions).toHaveLength(7);
     expect(viewModel.supportingText).toContain("Connect NEXT_PUBLIC_SUPABASE_URL");
   });
 });

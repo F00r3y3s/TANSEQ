@@ -1,6 +1,6 @@
-# NASQ NACIRE
+# TANSEQ
 
-`T01` through `T20` establish the current project foundation for the NASQ NACIRE build: the `Next.js` App Router scaffold, artifact-faithful design system, shared shell and route skeletons, the first Supabase schema and typed domain contracts, the auth or membership access layer, the initial RLS or public-read-model foundation, the first live public dashboard reads, the live challenge browse surface, the live challenge detail route, the verified-member challenge submission workflow, the verified-member solution publishing workspace, the live public solutions browse/detail experience, the protected anonymous relay workspace for member challenge response, the persisted AI assistant for both public discovery and signed-in continuity, the grounded citation plus AI-to-draft retrieval layer, the live public analytics intelligence surface, the protected admin governance console, the responsive or accessibility or route-state polish layer, the automated unit or integration or Playwright verification harness, the final release hardening pass, the post-`T20` showcase follow-up for public auth plus demo content fallback, and the new-user company onboarding flow for pending verification requests.
+`T01` through `T20` establish the current project foundation for the TANSEQ build: the `Next.js` App Router scaffold, artifact-faithful design system, shared shell and route skeletons, the first Supabase schema and typed domain contracts, the auth or membership access layer, the initial RLS or public-read-model foundation, the first live public dashboard reads, the live challenge browse surface, the live challenge detail route, the verified-member challenge submission workflow, the verified-member solution publishing workspace, the live public solutions browse/detail experience, the protected anonymous relay workspace for member challenge response, the persisted AI assistant for both public discovery and signed-in continuity, the grounded citation plus AI-to-draft retrieval layer, the live public analytics intelligence surface, the protected admin governance console, the responsive or accessibility or route-state polish layer, the automated unit or integration or Playwright verification harness, the final release hardening pass, the post-`T20` showcase follow-up for public auth plus demo content fallback, and the new-user company onboarding flow for pending verification requests.
 
 ## Stack Baseline
 - `Next.js 16.2.2`
@@ -13,7 +13,7 @@
 1. Install dependencies with `npm install`
 2. Copy `.env.example` to `.env.local`
 3. Add Supabase credentials when later tickets require them
-4. Set `NASQ_ENABLE_DEMO_DATA=true` in `.env.local` when you want client-showcase records on public pages before live data exists
+4. Set `TANSEQ_ENABLE_DEMO_DATA=true` in `.env.local` when you want client-showcase records on public pages before live data exists
 5. Start the app with `npm run dev`
 
 ## Verification

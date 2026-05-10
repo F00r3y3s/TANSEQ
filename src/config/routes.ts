@@ -4,6 +4,8 @@ export const publicRoutes = [
   "/challenges/[slug]",
   "/solutions",
   "/solutions/[slug]",
+  "/institutions",
+  "/institutions/[slug]",
   "/ai",
   "/analytics",
 ] as const;

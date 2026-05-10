@@ -26,7 +26,7 @@
 
 .threadLinkActive {
   border-color: var(--gold);
-  box-shadow: 0 10px 24px rgba(203, 163, 68, 0.16);
+  box-shadow: 0 10px 24px rgba(232, 160, 32, 0.16);
 }
 
 .threadBadges {

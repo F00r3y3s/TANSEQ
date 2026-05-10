@@ -28,13 +28,13 @@ export async function generateMetadata({
   if (!detail || detail.state !== "live") {
     return {
       description: definition.description,
-      title: "Challenge Detail | NASQ NACIRE",
+      title: "Challenge Detail | TANSEQ Education",
     };
   }
 
   return {
     description: detail.summary,
-    title: `${detail.title} | NASQ NACIRE`,
+    title: `${detail.title} | TANSEQ Education`,
   };
 }
 

@@ -7,6 +7,7 @@ export type PrimaryNavKey =
   | "challenges"
   | "submit"
   | "solutions"
+  | "institutions"
   | "ai"
   | "analytics";
 
@@ -26,6 +27,7 @@ export const primaryNavigation = [
   { href: "/challenges", icon: "🔍", key: "challenges", label: "Browse Challenges" },
   { href: "/submit", icon: "✦", key: "submit", label: "Submit Challenge" },
   { href: "/solutions", icon: "💡", key: "solutions", label: "Solutions" },
+  { href: "/institutions", icon: "🏢", key: "institutions", label: "Institutions" },
   { href: "/ai", icon: "◈", key: "ai", label: "AI Assistant" },
   { href: "/analytics", icon: "📊", key: "analytics", label: "Analytics" },
 ] as const satisfies readonly {
@@ -56,7 +58,7 @@ export const routeSkeletons = [
     pattern: "/",
     primaryNavKey: "dashboard",
     secondaryNavKey: null,
-    title: "Industry Intelligence Dashboard",
+    title: "Education Intelligence Dashboard",
   },
   {
     description:
@@ -84,6 +86,24 @@ export const routeSkeletons = [
     primaryNavKey: "solutions",
     secondaryNavKey: null,
     title: "Browse Solutions",
+  },
+  {
+    description:
+      "Public institutions surface for discovering verified organizations and their educational challenges.",
+    eyebrow: "Public Discovery",
+    pattern: "/institutions",
+    primaryNavKey: "institutions",
+    secondaryNavKey: null,
+    title: "Browse Institutions",
+  },
+  {
+    description:
+      "Dedicated institution profile route with linked challenges, solutions, and impact metrics.",
+    eyebrow: "Institution Profile",
+    pattern: "/institutions/[slug]",
+    primaryNavKey: "institutions",
+    secondaryNavKey: null,
+    title: "Institution Detail",
   },
   {
     description:

@@ -60,16 +60,15 @@
 }
 
 .outline:not(:disabled):hover {
-  background: rgba(203, 163, 68, 0.06);
+  background: rgba(232, 160, 32, 0.06);
 }
 
 .soft {
-  background: rgba(203, 163, 68, 0.1);
+  background: rgba(232, 160, 32, 0.1);
   border-color: transparent;
   color: var(--gold-dk);
 }
 
 .soft:not(:disabled):hover {
-  background: rgba(203, 163, 68, 0.16);
+  background: rgba(232, 160, 32, 0.16);
 }
-

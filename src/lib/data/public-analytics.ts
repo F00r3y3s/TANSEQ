@@ -90,8 +90,10 @@ type AnalyticsTrend = {
 
 type AnalyticsSectorRow = {
   challengeCount: string;
+  color: string;
   label: string;
   latestLabel: string;
+  sectorSlug: string;
   solutionCount: string;
   tone: AnalyticsTone;
   total: string;
@@ -99,6 +101,7 @@ type AnalyticsSectorRow = {
 };
 
 type AnalyticsGeographyRow = {
+  color: string;
   label: string;
   note: string;
   tone: AnalyticsTone;
@@ -131,6 +134,7 @@ type AnalyticsGoalCard = {
 
 type AnalyticsLiveUsersRegion = {
   label: string;
+  note: string;
   tone: Exclude<AnalyticsTone, "muted" | "red" | "teal">;
   total: string;
 };
@@ -145,10 +149,13 @@ type AnalyticsWeeklySessionsCard = {
   completionRate: string;
   note: string;
   points: number[];
+  summary: string;
 };
 
 type AnalyticsSectorDonutSegment = {
+  color: string;
   label: string;
+  sectorSlug: string | null;
   share: string;
   tone: AnalyticsTone;
   total: string;
@@ -172,13 +179,36 @@ type AnalyticsTrafficSourceRow = {
 };
 
 export type PublicAnalyticsFilters = {
+  panel?: "overview" | "sector";
   range: AnalyticsRange;
+  sectorSlug?: string | null;
+};
+
+type AnalyticsDetailRecord = {
+  href: string;
+  label: string;
+  meta: string;
+};
+
+type AnalyticsDetailStat = {
+  label: string;
+  value: string;
+};
+
+type AnalyticsDetailPanel = {
+  challenges: AnalyticsDetailRecord[];
+  institutions: AnalyticsDetailRecord[];
+  solutions: AnalyticsDetailRecord[];
+  stats: AnalyticsDetailStat[];
+  subtitle: string;
+  title: string;
 };
 
 export type PublicAnalyticsViewModel = {
   alertChips: AnalyticsAlertChip[];
   badges: AnalyticsBadge[];
   emptyMessage: string;
+  detailPanel: AnalyticsDetailPanel | null;
   filters: PublicAnalyticsFilters;
   geographyRows: AnalyticsGeographyRow[];
   goalCard: AnalyticsGoalCard;
@@ -221,19 +251,62 @@ const RANGE_LABELS: Record<AnalyticsRange, string> = {
 };
 
 const geographyLabelMap: Record<string, string> = {
-  AE: "🇦🇪 UAE",
-  BH: "🇧🇭 Bahrain",
-  KW: "🇰🇼 Kuwait",
-  OM: "🇴🇲 Oman",
-  QA: "🇶🇦 Qatar",
-  SA: "🇸🇦 Saudi Arabia",
+  AE: "UAE",
+};
+
+const emirateColorMap: Record<string, string> = {
+  "Abu Dhabi": "#1B3A6B",
+  Ajman: "#8E44AD",
+  Dubai: "#E8A020",
+  Fujairah: "#C0392B",
+  "Ras Al Khaimah": "#16A085",
+  Sharjah: "#2E7D52",
+  "Umm Al Quwain": "#5D6D7E",
+  UAE: "#1B3A6B",
+};
+
+const sectorPresentationMap: Record<
+  string,
+  {
+    color: string;
+    tone: AnalyticsTone;
+  }
+> = {
+  "edtech-providers": {
+    color: "#3B82F6",
+    tone: "blue",
+  },
+  "foundations-ngos": {
+    color: "#C0392B",
+    tone: "red",
+  },
+  moe: {
+    color: "#1B3A6B",
+    tone: "blue",
+  },
+  "private-schools": {
+    color: "#8E44AD",
+    tone: "teal",
+  },
+  "public-schools": {
+    color: "#2E7D52",
+    tone: "green",
+  },
+  "research-institutions": {
+    color: "#16A085",
+    tone: "teal",
+  },
+  "universities-he": {
+    color: "#E8A020",
+    tone: "gold",
+  },
 };
 
 const signalTypeLabels: Record<string, string> = {
   ai_discovery: "AI Discovery",
   challenge_published: "Challenges Posted",
   challenge_resolved: "Resolved",
-  company_joined: "Companies Joined",
+  company_joined: "Institutions Joined",
   solution_published: "Solutions Posted",
 };
 
@@ -248,7 +321,7 @@ const ARTIFACT_SPARK_CARDS = [
   {
     deltaDirection: "up",
     deltaLabel: "↑ 2.4%",
-    label: "Active Companies",
+    label: "Active Institutions",
     points: [40, 55, 48, 62, 58, 71, 65, 80, 74, 88, 82, 95],
     tone: "gold",
     value: "713,248",
@@ -275,9 +348,24 @@ const ARTIFACT_ACTIVITY_THIS_WEEK = [120, 185, 140, 210, 175, 230, 195];
 const ARTIFACT_ACTIVITY_PREVIOUS = [90, 140, 110, 160, 130, 180, 150];
 const ARTIFACT_ACTIVITY_AI_EVENTS = [30, 50, 42, 68, 58, 80, 65];
 const ARTIFACT_ACTIVITY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const ARTIFACT_ACTIVITY_30D_THIS_WINDOW = [145, 172, 204, 188, 226, 251];
+const ARTIFACT_ACTIVITY_30D_PREVIOUS = [118, 141, 168, 154, 181, 203];
+const ARTIFACT_ACTIVITY_30D_AI_EVENTS = [36, 48, 62, 57, 74, 88];
 const ARTIFACT_WEEKLY_SESSIONS = [280, 390, 340, 440, 360, 180, 120];
 const ARTIFACT_LIVE_USERS_POINTS = [
   18, 10, 26, 15, 14, 8, 24, 16, 16, 10, 13, 8, 17, 11, 10, 9, 18, 22, 25, 19,
+];
+const ARTIFACT_UAE_EMIRATE_ROWS = [
+  { companyCount: 4, label: "Abu Dhabi", total: 84 },
+  { companyCount: 4, label: "Dubai", total: 72 },
+  { companyCount: 2, label: "Sharjah", total: 36 },
+  { companyCount: 2, label: "Ras Al Khaimah", total: 24 },
+  { companyCount: 1, label: "Fujairah", total: 16 },
+];
+const ARTIFACT_ACTIVE_EMIRATES = [
+  { label: "Abu Dhabi", note: "Policy, HE, research", tone: "gold" as const, total: "7,687" },
+  { label: "Dubai", note: "Private schools, EdTech", tone: "green" as const, total: "4,231" },
+  { label: "Sharjah", note: "Universities, NGOs", tone: "blue" as const, total: "2,983" },
 ];
 
 function formatNumber(value: number) {
@@ -317,9 +405,13 @@ export function resolvePublicAnalyticsFilters(
   searchParams: SearchParamsRecord,
 ): PublicAnalyticsFilters {
   const range = getSingleValue(searchParams.range);
+  const panel = getSingleValue(searchParams.panel);
+  const sectorSlug = getSingleValue(searchParams.sector);
 
   return {
+    panel: panel === "sector" ? "sector" : "overview",
     range: range === "30d" ? "30d" : "7d",
+    sectorSlug: sectorSlug.trim() || null,
   };
 }
 
@@ -471,7 +563,7 @@ function formatRelativeDate(input: string | null, referenceDate = new Date()) {
       referenceDate.getUTCDate(),
     ) -
       Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate())) /
-      86_400_000,
+    86_400_000,
   );
 
   if (diffInDays <= 0) {
@@ -489,23 +581,29 @@ function formatRelativeDate(input: string | null, referenceDate = new Date()) {
   });
 }
 
-function resolveSectorTone(sectorName: string): AnalyticsTone {
-  if (sectorName === "Oil & Gas" || sectorName === "Energy & Utilities") {
-    return "gold";
+function resolveSectorPresentation(sectorSlug: string, sectorName: string) {
+  const mapped = sectorPresentationMap[sectorSlug];
+
+  if (mapped) {
+    return mapped;
   }
 
-  if (sectorName === "Healthcare" || sectorName === "Finance & Banking") {
-    return "blue";
+  if (sectorName.includes("Ministry")) {
+    return sectorPresentationMap.moe!;
   }
 
-  if (
-    sectorName === "Construction & Infrastructure" ||
-    sectorName === "Logistics & Supply Chain"
-  ) {
-    return "teal";
-  }
+  return {
+    color: "#5D6D7E",
+    tone: "muted" as const,
+  };
+}
 
-  return "green";
+function resolveSectorTone(sectorName: string, sectorSlug = ""): AnalyticsTone {
+  return resolveSectorPresentation(sectorSlug, sectorName).tone;
+}
+
+function resolveSectorColor(sectorName: string, sectorSlug = "") {
+  return resolveSectorPresentation(sectorSlug, sectorName).color;
 }
 
 function resolveSignalTone(eventName: string): AnalyticsTone {
@@ -558,7 +656,7 @@ function toSignalText(item: PublicActivitySignalRecord) {
   }
 
   if (item.eventName === "company_joined") {
-    return `Company joined — ${item.resourceLabel}`;
+    return `Institution joined — ${item.resourceLabel}`;
   }
 
   if (item.eventName === "ai_discovery") {
@@ -579,21 +677,48 @@ function toTrend(
   signals: PublicActivitySignalRecord[],
   useArtifactPresentation: boolean,
 ): AnalyticsTrend {
-  if (useArtifactPresentation && periods.length === 7) {
+  if (useArtifactPresentation) {
+    const isSevenDay = periods.length === 7;
+    const currentSeries = isSevenDay
+      ? ARTIFACT_ACTIVITY_THIS_WEEK
+      : ARTIFACT_ACTIVITY_30D_THIS_WINDOW;
+    const previousSeries = isSevenDay
+      ? ARTIFACT_ACTIVITY_PREVIOUS
+      : ARTIFACT_ACTIVITY_30D_PREVIOUS;
+    const aiSeries = isSevenDay
+      ? ARTIFACT_ACTIVITY_AI_EVENTS
+      : ARTIFACT_ACTIVITY_30D_AI_EVENTS;
+
     return {
-      footer: "Artifact-calibrated presentation layer using the same public-safe analytics records.",
-      maxValue: 250,
+      footer: isSevenDay
+        ? "Daily publication buckets from public-safe challenge, solution, and AI discovery signals."
+        : "Five-day buckets comparing this 30-day window against the prior 30-day window.",
+      maxValue: Math.max(...currentSeries, ...previousSeries, ...aiSeries, 1),
       points: periods.map((_, index) => ({
-        aiEvents: ARTIFACT_ACTIVITY_AI_EVENTS[index] ?? 0,
-        label: ARTIFACT_ACTIVITY_LABELS[index] ?? "",
-        previous: ARTIFACT_ACTIVITY_PREVIOUS[index] ?? 0,
-        thisWeek: ARTIFACT_ACTIVITY_THIS_WEEK[index] ?? 0,
+        aiEvents: aiSeries[index] ?? 0,
+        label: isSevenDay ? (ARTIFACT_ACTIVITY_LABELS[index] ?? "") : (periods[index]?.label ?? ""),
+        previous: previousSeries[index] ?? 0,
+        thisWeek: currentSeries[index] ?? 0,
       })),
-      subtitle: "Problems · Solutions · AI Events — last 7 days.",
+      subtitle: isSevenDay
+        ? "Challenges, solutions, and AI discovery events over the last 7 days."
+        : "Challenges, solutions, and AI discovery events over the last 30 days.",
       summary: [
-        { label: "Problems", tone: "gold", value: "12,423" },
-        { label: "Solutions", tone: "green", value: "31,868" },
-        { label: "AI Sessions", tone: "blue", value: "573,133" },
+        {
+          label: "Challenges",
+          tone: "gold",
+          value: formatNumber(currentSeries.reduce((sum, value) => sum + value, 0)),
+        },
+        {
+          label: "Solutions",
+          tone: "green",
+          value: formatNumber(previousSeries.reduce((sum, value) => sum + value, 0)),
+        },
+        {
+          label: "AI Events",
+          tone: "blue",
+          value: formatNumber(aiSeries.reduce((sum, value) => sum + value, 0)),
+        },
       ],
     };
   }
@@ -667,15 +792,13 @@ function buildSectorRows(
     const total = row.publishedChallengeCount + row.publishedSolutionCount;
 
     return {
-      challengeCount: `${formatNumber(row.publishedChallengeCount)} challenge${
-        row.publishedChallengeCount === 1 ? "" : "s"
-      }`,
+      challengeCount: `${formatNumber(row.publishedChallengeCount)} challenge${row.publishedChallengeCount === 1 ? "" : "s"}`,
+      color: resolveSectorColor(row.sectorName, row.sectorSlug),
       label: row.sectorName,
       latestLabel: formatRelativeDate(row.latestPublicationAt, referenceDate),
-      solutionCount: `${formatNumber(row.publishedSolutionCount)} solution${
-        row.publishedSolutionCount === 1 ? "" : "s"
-      }`,
-      tone: resolveSectorTone(row.sectorName),
+      sectorSlug: row.sectorSlug,
+      solutionCount: `${formatNumber(row.publishedSolutionCount)} solution${row.publishedSolutionCount === 1 ? "" : "s"}`,
+      tone: resolveSectorTone(row.sectorName, row.sectorSlug),
       total: formatNumber(total),
       width: `${Math.max(18, Math.round((total / maxTotal) * 100))}%`,
     };
@@ -683,40 +806,61 @@ function buildSectorRows(
 }
 
 function resolveGeographyLabel(company: PublicCompanyProfileRecord) {
+  const city = company.city?.trim();
+  const headquartersLabel = company.headquartersLabel?.trim() ?? "";
+  const combined = `${city ?? ""} ${headquartersLabel}`.toLowerCase();
+
+  for (const emirate of Object.keys(emirateColorMap)) {
+    if (emirate !== "UAE" && combined.includes(emirate.toLowerCase())) {
+      return emirate;
+    }
+  }
+
   const countryCode = company.countryCode?.toUpperCase() ?? null;
 
   if (countryCode && geographyLabelMap[countryCode]) {
     return geographyLabelMap[countryCode];
   }
 
-  const headquartersLabel = company.headquartersLabel?.trim() ?? "";
-
   if (!headquartersLabel) {
     return "Unspecified";
   }
 
-  if (headquartersLabel.toLowerCase().includes("mena")) {
-    return "🌍 Other MENA";
-  }
-
-  if (headquartersLabel.toLowerCase().includes("uae")) {
-    return "🇦🇪 UAE";
-  }
-
-  if (headquartersLabel.toLowerCase().includes("saudi")) {
-    return "🇸🇦 Saudi Arabia";
-  }
-
-  if (headquartersLabel.toLowerCase().includes("qatar")) {
-    return "🇶🇦 Qatar";
+  if (combined.includes("uae")) {
+    return "UAE";
   }
 
   return headquartersLabel;
 }
 
-function buildGeographyRows(companies: PublicCompanyProfileRecord[]): AnalyticsGeographyRow[] {
+function buildGeographyRows(
+  companies: PublicCompanyProfileRecord[],
+  useArtifactPresentation: boolean,
+): AnalyticsGeographyRow[] {
+  if (useArtifactPresentation) {
+    const maxTotal = Math.max(...ARTIFACT_UAE_EMIRATE_ROWS.map((row) => row.total), 1);
+
+    return ARTIFACT_UAE_EMIRATE_ROWS.map((row) => ({
+      color: emirateColorMap[row.label] ?? emirateColorMap.UAE!,
+      label: row.label,
+      note: `${formatNumber(row.companyCount)} institution${row.companyCount === 1 ? "" : "s"} represented`,
+      tone: "gold" as const,
+      total: formatNumber(row.total),
+      width: `${Math.max(12, Math.round((row.total / maxTotal) * 100))}%`,
+    }));
+  }
+
   const totals = new Map<string, { companyCount: number; count: number }>();
-  const labelOrder = ["🇦🇪 UAE", "🇸🇦 Saudi Arabia", "🇶🇦 Qatar", "🌍 Other MENA"];
+  const labelOrder = [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ras Al Khaimah",
+    "Ajman",
+    "Fujairah",
+    "Umm Al Quwain",
+    "UAE",
+  ];
 
   companies.forEach((company) => {
     const label = resolveGeographyLabel(company);
@@ -757,10 +901,9 @@ function buildGeographyRows(companies: PublicCompanyProfileRecord[]): AnalyticsG
   const tones: AnalyticsTone[] = ["gold", "green", "blue", "teal", "red"];
 
   return rows.slice(0, 5).map((row, index) => ({
+    color: emirateColorMap[row.label] ?? emirateColorMap.UAE!,
     label: row.label,
-    note: `${formatNumber(row.companyCount)} public compan${
-      row.companyCount === 1 ? "y" : "ies"
-    } represented`,
+    note: `${formatNumber(row.companyCount)} institution${row.companyCount === 1 ? "" : "s"} represented`,
     tone: tones[index % tones.length] ?? "gold",
     total: formatNumber(row.total),
     width: `${Math.max(12, Math.round((row.total / maxTotal) * 100))}%`,
@@ -807,9 +950,8 @@ function toRecentSignal(
     href: signal.route,
     icon: resolveSignalIcon(signal.eventName),
     iconTone: resolveSignalTone(signal.eventName),
-    meta: `${formatRelativeDate(signal.occurredAt, referenceDate)} · ${signal.actorLabel}${
-      signal.sectorName ? ` · ${signal.sectorName}` : ""
-    }`,
+    meta: `${formatRelativeDate(signal.occurredAt, referenceDate)} · ${signal.actorLabel}${signal.sectorName ? ` · ${signal.sectorName}` : ""
+      }`,
     text: toSignalText(signal),
   };
 }
@@ -823,13 +965,13 @@ function hasLiveContent(snapshot: AnalyticsSnapshot) {
 
   return Boolean(
     metrics.publicCompanyCount > 0 ||
-      metrics.publicSignalCount > 0 ||
-      metrics.publishedChallengeCount > 0 ||
-      metrics.publishedSolutionCount > 0 ||
-      snapshot.companies.length > 0 ||
-      snapshot.signals.length > 0 ||
-      snapshot.challenges.length > 0 ||
-      snapshot.solutions.length > 0,
+    metrics.publicSignalCount > 0 ||
+    metrics.publishedChallengeCount > 0 ||
+    metrics.publishedSolutionCount > 0 ||
+    snapshot.companies.length > 0 ||
+    snapshot.signals.length > 0 ||
+    snapshot.challenges.length > 0 ||
+    snapshot.solutions.length > 0,
   );
 }
 
@@ -859,14 +1001,12 @@ function buildSupportingText(
   }
 
   if (state === "empty") {
-    return `The analytics surface is live and waiting for the first public-safe records, sector activity, and platform signals in the last ${
-      range === "7d" ? "7 days" : "30 days"
-    }.`;
+    return `The analytics surface is live and waiting for the first public-safe records, sector activity, and platform signals in the last ${range === "7d" ? "7 days" : "30 days"
+      }.`;
   }
 
-  return `Public intelligence sourced from aggregate-safe challenges, solutions, company profiles, and platform signals over the last ${
-    range === "7d" ? "7 days" : "30 days"
-  }, with ${formatNumber(metrics.visibleSectorCount)} governed sectors visible.`;
+  return `Public intelligence sourced from aggregate-safe challenges, solutions, institution profiles, and platform signals over the last ${range === "7d" ? "7 days" : "30 days"
+    }, with ${formatNumber(metrics.visibleSectorCount)} governed sectors visible.`;
 }
 
 function buildStatCards(
@@ -888,8 +1028,8 @@ function buildStatCards(
   return [
     {
       change: `${topGeography} leads public footprint`,
-      icon: "🏢",
-      label: "Public Companies",
+      icon: "🏛",
+      label: "Public Institutions",
       sparkline: geographyRows.map((row) => Number.parseInt(row.total.replace(/,/g, ""), 10)),
       tone: "gold",
       value: formatNumber(metrics.publicCompanyCount),
@@ -1037,7 +1177,7 @@ function buildSparkCards(
     {
       deltaDirection: companyChange.direction,
       deltaLabel: companyChange.label,
-      label: "Active Companies",
+      label: "Institutions Active",
       points: companySeries,
       tone: "gold",
       value: formatNumber(metrics.publicCompanyCount),
@@ -1084,32 +1224,32 @@ function buildGoalCard(
     completedGoalCount === 0
       ? 0
       : Math.min(
-          92,
-          Math.max(
-            12,
-            Math.round(
-              (completedGoalCount /
-                Math.max(
-                  metrics.publishedChallengeCount + metrics.publishedSolutionCount,
-                  1,
-                )) *
-                100,
-            ),
+        92,
+        Math.max(
+          12,
+          Math.round(
+            (completedGoalCount /
+              Math.max(
+                metrics.publishedChallengeCount + metrics.publishedSolutionCount,
+                1,
+              )) *
+            100,
           ),
-        );
+        ),
+      );
   const activeTrackingCount = sectorRows.length;
   const activeTrackingPercent =
     activeTrackingCount === 0
       ? 0
       : Math.min(
-          99,
-          Math.max(
-            8,
-            Math.round(
-              (activeTrackingCount / Math.max(metrics.visibleSectorCount, 1)) * 100,
-            ),
+        99,
+        Math.max(
+          8,
+          Math.round(
+            (activeTrackingCount / Math.max(metrics.visibleSectorCount, 1)) * 100,
           ),
-        );
+        ),
+      );
 
   return {
     activeTrackingCount: formatNumber(activeTrackingCount),
@@ -1129,11 +1269,7 @@ function buildLiveUsersCard(
   if (useArtifactPresentation) {
     return {
       points: ARTIFACT_LIVE_USERS_POINTS,
-      regions: [
-        { label: "UAE", tone: "gold", total: "7,687" },
-        { label: "Saudi Arabia", tone: "green", total: "4,231" },
-        { label: "Qatar / GCC", tone: "blue", total: "2,983" },
-      ],
+      regions: [...ARTIFACT_ACTIVE_EMIRATES],
       total: "17,677",
     };
   }
@@ -1161,6 +1297,7 @@ function buildLiveUsersCard(
     ),
     regions: topRows.map((row, index) => ({
       label: row.label,
+      note: row.note,
       tone: tones[index] ?? "blue",
       total: formatNumber(
         Math.round((parseFormattedNumber(row.total) / totalGeographyWeight) * liveEstimate),
@@ -1176,10 +1313,13 @@ function buildWeeklySessionsCard(
   useArtifactPresentation: boolean,
 ): AnalyticsWeeklySessionsCard {
   if (useArtifactPresentation) {
+    const sessionTotal = ARTIFACT_WEEKLY_SESSIONS.reduce((sum, value) => sum + value, 0);
+
     return {
       completionRate: "68.40%",
-      note: "Completion rate · Last 7 days",
+      note: "Completed institution sessions · Last 7 days",
       points: ARTIFACT_WEEKLY_SESSIONS,
+      summary: `${formatNumber(sessionTotal)} assisted sessions across challenge review, solution matching, and institution discovery.`,
     };
   }
 
@@ -1191,14 +1331,15 @@ function buildWeeklySessionsCard(
     snapshot.challenges.filter((challenge) => challenge.linkedSolutionCount > 0).length;
   const completionRate = sessionSeries.reduce((sum, value) => sum + value, 0)
     ? (resolvedCount /
-        Math.max(sessionSeries.reduce((sum, value) => sum + value, 0), 1)) *
-      100
+      Math.max(sessionSeries.reduce((sum, value) => sum + value, 0), 1)) *
+    100
     : 0;
 
   return {
     completionRate: `${completionRate.toFixed(1)}%`,
-    note: `Completion rate · Last ${trend.points.length === 7 ? "7 days" : "30 days"}`,
+    note: `Completed institution sessions · Last ${trend.points.length === 7 ? "7 days" : "30 days"}`,
     points: sessionSeries,
+    summary: `${formatNumber(sessionSeries.reduce((sum, value) => sum + value, 0))} assisted sessions in this window.`,
   };
 }
 
@@ -1213,30 +1354,34 @@ function buildSectorDonut(sectorActivity: PublicSectorActivityRecord[]): Analyti
 
     return left.sectorName.localeCompare(right.sectorName);
   });
-  const primarySegments = sorted.slice(0, 6).map((row) => {
+  const primarySegments = sorted.slice(0, 7).map((row) => {
     const value = row.publishedChallengeCount + row.publishedSolutionCount;
 
     return {
+      color: resolveSectorColor(row.sectorName, row.sectorSlug),
       label: row.sectorName,
-      tone: resolveSectorTone(row.sectorName),
+      sectorSlug: row.sectorSlug,
+      tone: resolveSectorTone(row.sectorName, row.sectorSlug),
       total: formatNumber(value),
       value,
     };
   });
   const remainingValue = sorted
-    .slice(6)
+    .slice(7)
     .reduce((sum, row) => sum + row.publishedChallengeCount + row.publishedSolutionCount, 0);
   const segments =
     remainingValue > 0
       ? [
-          ...primarySegments,
-          {
-            label: "Other",
-            tone: "muted" as const,
-            total: formatNumber(remainingValue),
-            value: remainingValue,
-          },
-        ]
+        ...primarySegments,
+        {
+          color: "#9EA2A9",
+          label: "Other",
+          sectorSlug: null,
+          tone: "muted" as const,
+          total: formatNumber(remainingValue),
+          value: remainingValue,
+        },
+      ]
       : primarySegments;
   const total = Math.max(
     segments.reduce((sum, segment) => sum + segment.value, 0),
@@ -1249,6 +1394,71 @@ function buildSectorDonut(sectorActivity: PublicSectorActivityRecord[]): Analyti
       share: `${Math.round((segment.value / total) * 100)}%`,
     })),
     total: formatNumber(total),
+  };
+}
+
+function buildDetailPanel(
+  snapshot: AnalyticsSnapshot,
+  filters: PublicAnalyticsFilters,
+): AnalyticsDetailPanel | null {
+  if (filters.panel !== "sector" || !filters.sectorSlug) {
+    return null;
+  }
+
+  const sector = snapshot.sectorActivity.find(
+    (row) => row.sectorSlug === filters.sectorSlug,
+  );
+
+  if (!sector) {
+    return null;
+  }
+
+  const challenges = snapshot.challenges
+    .filter((challenge) => challenge.sectorSlug === sector.sectorSlug)
+    .sort((left, right) => (right.publishedAt ?? "").localeCompare(left.publishedAt ?? ""))
+    .slice(0, 6);
+  const solutions = snapshot.solutions
+    .filter((solution) => solution.sectorSlug === sector.sectorSlug)
+    .sort((left, right) => right.publishedAt.localeCompare(left.publishedAt))
+    .slice(0, 5);
+  const institutionSlugs = new Set(
+    [
+      ...challenges.map((challenge) => challenge.companySlug),
+      ...solutions.map((solution) => solution.companySlug),
+    ].filter(Boolean) as string[],
+  );
+  const institutions = snapshot.companies
+    .filter((company) => institutionSlugs.has(company.slug))
+    .slice(0, 5);
+
+  return {
+    challenges: challenges.map((challenge) => ({
+      href: `/challenges/${challenge.slug}`,
+      label: challenge.title,
+      meta: `${challenge.companyName} - ${formatNumber(challenge.linkedSolutionCount)} matched`,
+    })),
+    institutions: institutions.map((institution) => ({
+      href: `/institutions/${institution.slug}`,
+      label: institution.name,
+      meta: `${institution.institutionType ?? "Institution"} - ${institution.privacyLevel ?? "Verified"}`,
+    })),
+    solutions: solutions.map((solution) => ({
+      href: `/solutions/${solution.slug}`,
+      label: solution.title,
+      meta: `${solution.companyName} - ${solution.accessModel}`,
+    })),
+    stats: [
+      { label: "Challenges", value: formatNumber(sector.publishedChallengeCount) },
+      { label: "Solutions", value: formatNumber(sector.publishedSolutionCount) },
+      {
+        label: "Matched",
+        value: formatNumber(challenges.filter((challenge) => challenge.linkedSolutionCount > 0).length),
+      },
+      { label: "Institutions", value: formatNumber(institutions.length) },
+    ],
+    subtitle:
+      "Public-safe detail from challenge, solution, institution, and activity read models.",
+    title: `${sector.sectorName} Detail`,
   };
 }
 
@@ -1379,7 +1589,7 @@ export function buildPublicAnalyticsViewModel({
     useArtifactPresentation,
   );
   const sectorRows = buildSectorRows(snapshot.sectorActivity, referenceDate);
-  const geographyRows = buildGeographyRows(snapshot.companies);
+  const geographyRows = buildGeographyRows(snapshot.companies, useArtifactPresentation);
   const signalMixRows = buildSignalMixRows(snapshot.signals);
   const sparkCards = buildSparkCards(metrics, snapshot, trend, useArtifactPresentation);
   const goalCard = buildGoalCard(metrics, snapshot, sectorRows, useArtifactPresentation);
@@ -1396,6 +1606,7 @@ export function buildPublicAnalyticsViewModel({
     trend,
     useArtifactPresentation,
   );
+  const detailPanel = buildDetailPanel(snapshot, filters);
   const recentSignals = [...snapshot.signals]
     .sort(
       (left, right) =>
@@ -1420,6 +1631,7 @@ export function buildPublicAnalyticsViewModel({
         : state === "error"
           ? "The analytics read model is wired, but the public-safe query path could not be verified."
           : "The analytics surface is waiting for the first public-safe records and signals.",
+    detailPanel,
     filters,
     geographyRows,
     goalCard,

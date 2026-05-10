@@ -584,15 +584,15 @@ export function buildPublicDashboardViewModel({
     activityFeed: snapshot.activitySignals.slice(0, 5).map(toActivityFeedItem),
     heroStats: [
       {
-        label: "Challenges Posted",
+        label: "Challenges Submitted",
         value: formatNumber(metrics.publishedChallengeCount),
       },
       {
-        label: "Solutions Published",
+        label: "Solutions Matched",
         value: formatNumber(metrics.publishedSolutionCount),
       },
       {
-        label: "Companies Active",
+        label: "Institutions Active",
         value: formatNumber(metrics.publicCompanyCount),
       },
       {
@@ -625,7 +625,7 @@ export function buildPublicDashboardViewModel({
       {
         change: `${formatNumber(metrics.visibleSectorCount)} governed sectors`,
         icon: "🏭",
-        label: "Problems Registered",
+        label: "Challenges Submitted",
         points: challengePoints,
         tone: "gold",
         value: formatNumber(metrics.publishedChallengeCount),
@@ -633,7 +633,7 @@ export function buildPublicDashboardViewModel({
       {
         change: `${topSector} leading sector`,
         icon: "💡",
-        label: "Solutions Published",
+        label: "Solutions Matched",
         points: solutionPoints,
         tone: "green",
         value: formatNumber(metrics.publishedSolutionCount),
@@ -641,7 +641,7 @@ export function buildPublicDashboardViewModel({
       {
         change: "Public company profiles",
         icon: "🏢",
-        label: "Active Companies",
+        label: "Institutions Active",
         points: companyPoints,
         tone: "blue",
         value: formatNumber(metrics.publicCompanyCount),

@@ -30,7 +30,7 @@
 }
 
 .priority {
-  border-color: rgba(203, 163, 68, 0.4);
+  border-color: rgba(232, 160, 32, 0.4);
   color: var(--gold-dk);
 }
 
@@ -41,4 +41,3 @@
   border-radius: 50%;
   background: currentColor;
 }
-

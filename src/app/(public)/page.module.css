@@ -8,7 +8,7 @@
   grid-template-columns: 1fr auto;
   gap: 32px;
   align-items: center;
-  border: 1px solid rgba(203, 163, 68, 0.2);
+  border: 1px solid rgba(232, 160, 32, 0.2);
   border-radius: 16px;
   background: linear-gradient(135deg, var(--gold-pale), var(--white) 70%);
   padding: 32px 36px;
@@ -132,10 +132,10 @@
 
 .notice {
   margin: 0 0 16px;
-  border: 1px dashed rgba(203, 163, 68, 0.34);
+  border: 1px dashed rgba(232, 160, 32, 0.34);
   border-radius: 12px;
   background:
-    linear-gradient(135deg, rgba(203, 163, 68, 0.08), rgba(79, 152, 255, 0.04)),
+    linear-gradient(135deg, rgba(232, 160, 32, 0.08), rgba(27, 58, 107, 0.04)),
     var(--white);
   color: var(--t2);
   font-size: 0.84rem;
@@ -283,7 +283,7 @@
 }
 
 .pillPriority {
-  border-color: rgba(203, 163, 68, 0.4);
+  border-color: rgba(232, 160, 32, 0.4);
   color: var(--gold-dk);
 }
 
@@ -343,25 +343,25 @@
 }
 
 .badgeGold {
-  border-color: rgba(203, 163, 68, 0.3);
-  background: rgba(203, 163, 68, 0.12);
+  border-color: rgba(232, 160, 32, 0.3);
+  background: rgba(232, 160, 32, 0.12);
   color: var(--gold-dk);
 }
 
 .badgeGreen {
-  border-color: rgba(74, 157, 92, 0.3);
+  border-color: rgba(46, 125, 82, 0.3);
   background: var(--green-bg);
   color: var(--green);
 }
 
 .badgeBlue {
-  border-color: rgba(79, 152, 255, 0.3);
+  border-color: rgba(27, 58, 107, 0.3);
   background: var(--blue-bg);
   color: var(--blue);
 }
 
 .badgeRed {
-  border-color: rgba(216, 55, 49, 0.3);
+  border-color: rgba(192, 57, 43, 0.3);
   background: var(--red-bg);
   color: var(--red);
 }

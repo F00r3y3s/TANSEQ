@@ -687,108 +687,60 @@ insert into public.sectors (
 )
 values
   (
-    'oil-gas',
-    'Oil & Gas',
-    'Exploration, production, refinery, and field-operations challenges across upstream and downstream energy systems.',
+    'moe',
+    'Ministry of Education',
+    'MoE national directives, policy challenges, and federal education initiatives.',
     1,
     true,
-    'oil-gas'
+    'landmark'
   ),
   (
-    'energy-utilities',
-    'Energy & Utilities',
-    'Grid resilience, water, power, and utility-service challenges affecting national infrastructure and operations.',
+    'public-schools',
+    'Public Schools (K-12)',
+    'Government school operational challenges, principal directives, and public K-12 innovation.',
     2,
     true,
-    'energy-utilities'
+    'school'
   ),
   (
-    'construction-infrastructure',
-    'Construction & Infrastructure',
-    'Built-environment delivery, asset durability, and large-scale infrastructure coordination under demanding climate conditions.',
+    'private-schools',
+    'Private Schools (K-12)',
+    'Private school operators, curriculum innovation, and private K-12 institutional growth.',
     3,
     true,
-    'construction-infrastructure'
+    'shield'
   ),
   (
-    'healthcare',
-    'Healthcare',
-    'Clinical, hospital, patient-data, and care-delivery challenges across public and private health networks.',
+    'universities-he',
+    'Universities & HE',
+    'University research, campus operations, student success, and higher education policy.',
     4,
     true,
-    'healthcare'
+    'graduation-cap'
   ),
   (
-    'finance-banking',
-    'Finance & Banking',
-    'Banking operations, compliance, payments, risk, and customer-service innovation across regulated financial services.',
+    'research-institutions',
+    'Research Institutions',
+    'Inter-disciplinary research, innovation labs, and national research center challenges.',
     5,
     true,
-    'finance-banking'
+    'flask'
   ),
   (
-    'logistics-supply-chain',
-    'Logistics & Supply Chain',
-    'Transport, warehousing, customs, routing, and last-mile challenges across regional and global supply networks.',
+    'edtech-providers',
+    'EdTech Providers',
+    'Digital learning platforms, content providers, and technology-driven education solutions.',
     6,
     true,
-    'logistics-supply-chain'
+    'monitor-book'
   ),
   (
-    'manufacturing',
-    'Manufacturing',
-    'Factory efficiency, industrial automation, quality, maintenance, and production resilience for advanced manufacturing.',
+    'foundations-ngos',
+    'Foundations & NGOs',
+    'Education-focused non-profit entities, scholarship funds, and community learning initiatives.',
     7,
     true,
-    'manufacturing'
-  ),
-  (
-    'technology',
-    'Technology',
-    'Software, platforms, cybersecurity, AI, and digital-transformation challenges that support cross-sector innovation.',
-    8,
-    true,
-    'technology'
-  ),
-  (
-    'tourism-hospitality',
-    'Tourism & Hospitality',
-    'Guest experience, destination operations, accommodation, and service-delivery challenges across travel and hospitality.',
-    9,
-    true,
-    'tourism-hospitality'
-  ),
-  (
-    'education',
-    'Education',
-    'Learning delivery, campus operations, workforce readiness, and education technology challenges across institutions.',
-    10,
-    true,
-    'education'
-  ),
-  (
-    'police-civil-defense',
-    'Police & Civil Defense',
-    'Public safety, emergency response, civil-defense readiness, and secure coordination challenges for frontline agencies.',
-    11,
-    true,
-    'police-civil-defense'
-  ),
-  (
-    'aviation',
-    'Aviation',
-    'Airport, airline, air-traffic, maintenance, and passenger-experience challenges across the aviation ecosystem.',
-    12,
-    true,
-    'aviation'
-  ),
-  (
-    'solar-energy',
-    'Solar & Energy',
-    'Solar deployment, storage, distributed generation, and clean-energy optimization challenges distinct from utility operations.',
-    13,
-    true,
-    'solar-energy'
+    'hand-heart'
   )
 on conflict (slug) do update
 set
@@ -823,6 +775,11 @@ select
   company_profiles.country_code,
   company_profiles.city,
   company_profiles.logo_path,
+  company_profiles.institution_type,
+  company_profiles.active_since,
+  company_profiles.privacy_level,
+  company_profiles.sector_focus,
+  company_profiles.icon_key,
   count(distinct named_challenges.id) as published_challenge_count,
   count(distinct solutions.id) as published_solution_count
 from public.company_profiles
@@ -843,7 +800,12 @@ group by
   company_profiles.headquarters_label,
   company_profiles.country_code,
   company_profiles.city,
-  company_profiles.logo_path;
+  company_profiles.logo_path,
+  company_profiles.institution_type,
+  company_profiles.active_since,
+  company_profiles.privacy_level,
+  company_profiles.sector_focus,
+  company_profiles.icon_key;
 grant select on public.public_company_profiles to anon, authenticated;
 
 create view public.public_challenges as

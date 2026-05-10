@@ -19,20 +19,20 @@ const badgeToneClassMap = {
 
 const sparkToneMap = {
   blue: {
-    fill: "rgba(79, 152, 255, 0.14)",
-    stroke: "#4F98FF",
+    fill: "rgba(27, 58, 107, 0.14)",
+    stroke: "#1B3A6B",
   },
   gold: {
-    fill: "rgba(203, 163, 68, 0.16)",
-    stroke: "#CBA344",
+    fill: "rgba(232, 160, 32, 0.16)",
+    stroke: "#E8A020",
   },
   green: {
-    fill: "rgba(74, 157, 92, 0.14)",
-    stroke: "#4A9D5C",
+    fill: "rgba(46, 125, 82, 0.14)",
+    stroke: "#2E7D52",
   },
   teal: {
     fill: "rgba(0, 171, 235, 0.14)",
-    stroke: "#00ABEB",
+    stroke: "#1B3A6B",
   },
 } as const;
 
@@ -141,16 +141,16 @@ export default async function DashboardPage() {
               <span className={styles.flagBlack} />
             </span>
           </div>
-          <div className={styles.eyebrow}>UAE Industry Intelligence Platform</div>
+          <div className={styles.eyebrow}>UAE National Education Intelligence Ecosystem</div>
           <h1 className={styles.heroTitle}>
-            Where Industry <strong>Challenges</strong>
+            Where Education <strong>Challenges</strong>
             <br />
-            Meet <strong>Solutions</strong>
+            Meet <strong>Verified Solutions</strong>
           </h1>
           <p className={styles.heroText}>{dashboard.heroText}</p>
           <div className={styles.heroActions}>
             <ButtonLink href={submitHref as Route} size="lg">
-              + Post a Challenge
+              + Submit a Challenge
             </ButtonLink>
             <ButtonLink href="/ai" size="lg" variant="outline">
               ◈ Ask AI
