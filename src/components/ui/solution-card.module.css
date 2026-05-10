@@ -58,9 +58,9 @@
 }
 
 .upvote:hover {
-  border-color: var(--gold);
-  background: var(--gold-pale);
-  color: var(--gold);
+  border-color: var(--blue);
+  background: var(--blue-bg);
+  color: var(--blue);
 }
 
 .engagement {
@@ -77,4 +77,3 @@
     align-items: flex-start;
   }
 }
-

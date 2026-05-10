@@ -2,23 +2,18 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  border-top: 3px solid transparent;
 }
 
 .gold {
-  border-top-color: var(--gold);
 }
 
 .green {
-  border-top-color: var(--green);
 }
 
 .blue {
-  border-top-color: var(--blue);
 }
 
 .teal {
-  border-top-color: var(--teal);
 }
 
 .header {
@@ -38,7 +33,7 @@
 
 .value {
   color: var(--t1);
-  font-family: var(--font-heading), system-ui, sans-serif;
+  font-family: var(--font-mono), monospace;
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
@@ -77,7 +72,7 @@
 }
 
 .tealBg {
-  background: rgba(0, 171, 235, 0.1);
+  background: var(--teal-bg);
   color: var(--teal);
 }
 

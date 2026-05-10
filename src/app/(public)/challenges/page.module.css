@@ -120,7 +120,7 @@
 
 .challengeCardLink:hover .challengeCard,
 .challengeCardLink:focus-visible .challengeCard {
-  border-color: color-mix(in srgb, var(--gold) 34%, var(--bdr));
+  border-color: rgba(27, 58, 107, 0.24);
   box-shadow: 0 12px 28px rgba(25, 31, 46, 0.08);
   transform: translateY(-2px);
 }
@@ -173,7 +173,7 @@
 }
 
 .badgeTeal {
-  border-color: rgba(0, 171, 235, 0.3);
+  border-color: color-mix(in srgb, var(--teal) 30%, white);
   background: var(--teal-bg);
   color: var(--teal);
 }
@@ -222,8 +222,8 @@
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--gold) 18%, var(--white));
-  color: var(--gold-dk);
+  background: var(--blue-bg);
+  color: var(--blue);
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -276,13 +276,13 @@
 }
 
 .pageLink:hover {
-  border-color: var(--gold);
-  color: var(--gold-dk);
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 .pageLinkActive {
-  border-color: var(--gold);
-  background: var(--gold);
+  border-color: var(--blue);
+  background: var(--blue);
   color: var(--white);
 }
 

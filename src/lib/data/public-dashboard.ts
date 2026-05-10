@@ -9,6 +9,7 @@ import type {
   PublicSectorActivityRecord,
   PublicSolutionRecord,
 } from "@/domain/public-records";
+import { getVisibleSectorSeeds, resolveSectorPresentation, resolveSectorTone, type VisibleSectorPresentationTone } from "@/domain/sectors";
 import { createPublicDemoSnapshot } from "@/lib/demo/public-demo-content";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -22,7 +23,7 @@ import {
 
 type DashboardSource = "error" | "live" | "setup";
 type DashboardState = "empty" | "error" | "live" | "setup";
-type DashboardTone = "blue" | "gold" | "green" | "red" | "teal";
+type DashboardTone = VisibleSectorPresentationTone;
 
 type DashboardSnapshot = {
   activitySignals: PublicActivitySignalRecord[];
@@ -60,6 +61,7 @@ type DashboardChallengeCard = {
   companyLabel?: string;
   href: string;
   meta: DashboardCardMetaItem[];
+  sectorColor: string;
   sectorLabel: string;
   sectorTone: DashboardTone;
   statusLabel: string;
@@ -73,6 +75,7 @@ type DashboardSolutionCard = {
   publicationLabel: string;
   publicationTone: DashboardTone;
   regionLabel: string;
+  sectorColor: string;
   sectorLabel: string;
   sectorTone: DashboardTone;
   summary: string;
@@ -81,6 +84,7 @@ type DashboardSolutionCard = {
 };
 
 type DashboardSectorProgress = {
+  color: string;
   count: string;
   label: string;
   tone: DashboardTone;
@@ -100,6 +104,7 @@ type DashboardReadiness = {
 };
 
 type DashboardSectorPill = {
+  color?: string;
   label: string;
   slug: string | null;
 };
@@ -196,25 +201,6 @@ function formatRelativeDate(
   });
 }
 
-function resolveSectorTone(sectorName: string): DashboardTone {
-  if (sectorName === "Oil & Gas" || sectorName === "Energy & Utilities") {
-    return "gold";
-  }
-
-  if (sectorName === "Healthcare" || sectorName === "Finance & Banking") {
-    return "blue";
-  }
-
-  if (
-    sectorName === "Construction & Infrastructure" ||
-    sectorName === "Logistics & Supply Chain"
-  ) {
-    return "teal";
-  }
-
-  return "green";
-}
-
 function resolvePublicationTone(accessModel: PublicSolutionRecord["accessModel"]): DashboardTone {
   if (accessModel === "free") {
     return "green";
@@ -259,6 +245,10 @@ function toChallengeCard(challenge: PublicChallengeRecord): DashboardChallengeCa
   const status = getChallengeStatus(challenge);
   const anonymous = challenge.anonymityMode === "anonymous";
   const ownerLabel = anonymous ? "Anonymous" : challenge.companyName;
+  const sectorPresentation = resolveSectorPresentation(
+    challenge.sectorName,
+    challenge.sectorSlug,
+  );
 
   return {
     anonymous,
@@ -270,8 +260,9 @@ function toChallengeCard(challenge: PublicChallengeRecord): DashboardChallengeCa
       { icon: "⏱", value: formatRelativeDate(challenge.publishedAt) },
       { icon: challenge.geographyLabel ? "📍" : "🌍", value: challenge.geographyLabel ?? "Public" },
     ],
+    sectorColor: sectorPresentation.color,
     sectorLabel: challenge.sectorName,
-    sectorTone: resolveSectorTone(challenge.sectorName),
+    sectorTone: resolveSectorTone(challenge.sectorName, challenge.sectorSlug),
     statusLabel: status.statusLabel,
     statusTone: status.statusTone,
     summary: challenge.summary,
@@ -280,6 +271,8 @@ function toChallengeCard(challenge: PublicChallengeRecord): DashboardChallengeCa
 }
 
 function toSolutionCard(solution: PublicSolutionRecord): DashboardSolutionCard {
+  const sectorPresentation = resolveSectorPresentation(solution.sectorName, solution.sectorSlug);
+
   return {
     engagementLabel: `${solution.linkedChallengeCount} match${
       solution.linkedChallengeCount === 1 ? "" : "es"
@@ -287,8 +280,9 @@ function toSolutionCard(solution: PublicSolutionRecord): DashboardSolutionCard {
     publicationLabel: toPublicationLabel(solution.accessModel),
     publicationTone: resolvePublicationTone(solution.accessModel),
     regionLabel: `${solution.coverageLabel ?? "Public listing"} · ${solution.companyName}`,
+    sectorColor: sectorPresentation.color,
     sectorLabel: solution.sectorName,
-    sectorTone: resolveSectorTone(solution.sectorName),
+    sectorTone: resolveSectorTone(solution.sectorName, solution.sectorSlug),
     summary: solution.summary,
     title: solution.title,
     votes: solution.voteCount,
@@ -345,18 +339,40 @@ function toActivityFeedItem(item: PublicActivitySignalRecord): DashboardActivity
   };
 }
 
+function buildSectorPills(): DashboardSectorPill[] {
+  return [
+    {
+      label: "All",
+      slug: null,
+    },
+    ...getVisibleSectorSeeds(7).map((sector) => ({
+      color: resolveSectorPresentation(sector.name, sector.slug).color,
+      label: sector.name,
+      slug: sector.slug,
+    })),
+  ];
+}
+
 function toSectorProgress(rows: PublicSectorActivityRecord[]): DashboardSectorProgress[] {
-  const totals = rows.map((row) => ({
-    label: row.sectorName,
-    total: row.publishedChallengeCount + row.publishedSolutionCount,
-  }));
+  const totals = getVisibleSectorSeeds(7).map((sector) => {
+    const matchingRow = rows.find((row) => row.sectorSlug === sector.slug);
+    const total =
+      (matchingRow?.publishedChallengeCount ?? 0) + (matchingRow?.publishedSolutionCount ?? 0);
+    const presentation = resolveSectorPresentation(sector.name, sector.slug);
+
+    return {
+      color: presentation.color,
+      count: formatNumber(total),
+      label: matchingRow?.sectorName ?? sector.name,
+      tone: resolveSectorTone(sector.name, sector.slug),
+      total,
+    };
+  });
   const maxTotal = Math.max(...totals.map((row) => row.total), 1);
 
-  return totals.map((row) => ({
-    count: formatNumber(row.total),
-    label: row.label,
-    tone: resolveSectorTone(row.label),
-    width: `${Math.max(18, Math.round((row.total / maxTotal) * 85))}%`,
+  return totals.map(({ total, ...row }) => ({
+    ...row,
+    width: total > 0 ? `${Math.max(18, Math.round((total / maxTotal) * 85))}%` : "0%",
   }));
 }
 
@@ -612,14 +628,8 @@ export function buildPublicDashboardViewModel({
     readiness: createReadiness(state),
     recentChallenges: snapshot.challenges.slice(0, 4).map(toChallengeCard),
     recentSolutions: snapshot.solutions.slice(0, 2).map(toSolutionCard),
-    sectorPills: [
-      { label: "All", slug: null },
-      ...snapshot.sectorActivity.slice(0, 5).map((row) => ({
-        label: row.sectorName,
-        slug: row.sectorSlug,
-      })),
-    ],
-    sectorProgress: toSectorProgress(snapshot.sectorActivity.slice(0, 5)),
+    sectorPills: buildSectorPills(),
+    sectorProgress: toSectorProgress(snapshot.sectorActivity),
     state,
     statCards: [
       {
@@ -710,7 +720,7 @@ export const getPublicDashboardViewModel = cache(async () => {
         .order("published_challenge_count", { ascending: false })
         .order("published_solution_count", { ascending: false })
         .order("latest_publication_at", { ascending: false })
-        .limit(6),
+        .limit(7),
       supabase
         .from("public_activity_signals")
         .select("*")

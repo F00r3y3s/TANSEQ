@@ -63,8 +63,8 @@
 }
 
 .citationLink:hover {
-  border-color: var(--gold);
-  color: var(--gold-dk);
+  border-color: var(--blue);
+  color: var(--blue);
   transform: translateY(-1px);
 }
 
@@ -78,7 +78,7 @@
 }
 
 .sideLink {
-  color: var(--gold-dk);
+  color: var(--blue);
   font-size: 0.76rem;
   font-weight: 600;
 }
@@ -134,14 +134,14 @@
 }
 
 .threadLink:hover {
-  border-color: var(--gold);
-  background: var(--gold-pale);
+  border-color: var(--blue);
+  background: var(--blue-bg);
   transform: translateY(-1px);
 }
 
 .threadLinkActive {
-  border-color: color-mix(in srgb, var(--gold) 48%, var(--bdr));
-  background: color-mix(in srgb, var(--gold) 11%, var(--white));
+  border-color: rgba(27, 58, 107, 0.28);
+  background: color-mix(in srgb, var(--blue) 11%, var(--white));
 }
 
 .threadTitleRow {

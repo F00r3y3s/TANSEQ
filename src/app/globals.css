@@ -23,9 +23,10 @@
   --red: #C0392B;
   --red-bg: #fdf2f0;
   --blue: #1B3A6B;
+  --blue-dk: #13294d;
   --blue-bg: #e8ecf1;
-  --teal: #3b82f6;
-  --teal-bg: #eff6ff;
+  --teal: #5C7FA3;
+  --teal-bg: #eef3f9;
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -35,7 +36,8 @@
   --shadow-lift: 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.1);
   --shadow-gold: 0 2px 8px rgba(232, 160, 32, 0.3);
-  --focus-ring: 0 0 0 3px rgba(232, 160, 32, 0.24);
+  --shadow-blue: 0 2px 8px rgba(27, 58, 107, 0.28);
+  --focus-ring: 0 0 0 3px rgba(27, 58, 107, 0.22);
   --page-width: 1280px;
   --transition-fast: 0.15s ease;
 }

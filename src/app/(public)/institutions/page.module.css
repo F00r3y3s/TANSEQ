@@ -13,7 +13,7 @@
 
 .eyebrow {
   margin-bottom: 4px;
-  color: var(--gold);
+  color: var(--blue);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -52,11 +52,9 @@
 
 .notice {
   margin: 0 0 24px;
-  border: 1px dashed rgba(232, 160, 32, 0.34);
+  border: 1px dashed var(--bdr);
   border-radius: var(--radius-sm);
-  background:
-    linear-gradient(135deg, rgba(232, 160, 32, 0.08), rgba(27, 58, 107, 0.04)),
-    var(--white);
+  background: var(--white);
   color: var(--t2);
   font-size: 0.84rem;
   line-height: 1.65;
@@ -81,6 +79,7 @@
 }
 
 .card:hover {
+  border-color: rgba(27, 58, 107, 0.2);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
@@ -98,9 +97,9 @@
   width: 48px;
   height: 48px;
   place-items: center;
-  border: 1px solid rgba(27, 58, 107, 0.16);
+  border: 1px solid var(--bdr);
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, rgba(27, 58, 107, 0.1), rgba(232, 160, 32, 0.12));
+  background: linear-gradient(135deg, rgba(27, 58, 107, 0.12), rgba(27, 58, 107, 0.04));
   color: var(--blue);
   font-family: var(--font-mono), monospace;
   font-size: 0.78rem;
@@ -124,6 +123,7 @@
 
 .typeBadge,
 .privacyBadge {
+  border: 1px solid transparent;
   border-radius: 5px;
   font-size: 0.68rem;
   font-weight: 700;
@@ -160,7 +160,7 @@
 }
 
 .focusText {
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--blue);
   color: var(--t1);
   font-size: 0.8rem;
   line-height: 1.5;
@@ -196,7 +196,7 @@
 
 .cardLink {
   align-self: flex-start;
-  color: var(--gold);
+  color: var(--blue);
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;

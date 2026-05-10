@@ -61,7 +61,7 @@
   width: 20px;
   height: 20px;
   border-radius: 5px;
-  background: linear-gradient(135deg, var(--teal), var(--blue));
+  background: linear-gradient(135deg, var(--blue), var(--gold));
   color: var(--white);
   font-size: 9px;
   font-weight: 700;
@@ -80,4 +80,3 @@
   color: var(--t3);
   font-size: 0.75rem;
 }
-

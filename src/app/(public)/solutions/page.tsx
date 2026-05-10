@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Route } from "next";
 
@@ -10,12 +11,25 @@ import { Surface } from "@/components/ui/surface";
 import { getShellDefinitionByPattern } from "@/config/shell";
 import { buildProtectedAuthRedirect } from "@/lib/auth/navigation";
 import { getCurrentViewer } from "@/lib/auth/server";
+import { withAlpha } from "@/lib/color";
 import { cx } from "@/lib/cx";
 import { getPublicSolutionsBrowseViewModel } from "@/lib/data/public-solutions";
 
 import styles from "./page.module.css";
 
 const definition = getShellDefinitionByPattern("/solutions");
+type CSSVariableStyle = CSSProperties & Record<`--${string}`, string>;
+
+function buildSectorPillStyle(color: string, active = false) {
+  return {
+    "--pill-active-background": color,
+    "--pill-active-border": color,
+    "--pill-active-color": "#FFFFFF",
+    "--pill-background": active ? color : withAlpha(color, 0.08),
+    "--pill-border": active ? color : withAlpha(color, 0.24),
+    "--pill-color": active ? "#FFFFFF" : color,
+  } as CSSVariableStyle;
+}
 
 type SolutionsPageProps = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -142,6 +156,7 @@ export default async function SolutionsPage({ searchParams }: SolutionsPageProps
               key={filter.slug ?? "all"}
               name="sector"
               priority={filter.priority}
+              style={buildSectorPillStyle(filter.color ?? "#1B3A6B", filter.active)}
               title={`${filter.resultCount} published solution${filter.resultCount === 1 ? "" : "s"}`}
               type="submit"
               value={filter.slug ?? ""}

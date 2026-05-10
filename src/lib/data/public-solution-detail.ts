@@ -10,7 +10,12 @@ import type {
   PublicSolutionRecord,
 } from "@/domain/public-records";
 import { publicReadModelCatalog } from "@/domain/public-records";
-import { sectorSeeds } from "@/domain/sectors";
+import {
+  resolveSectorPresentation,
+  resolveSectorTone,
+  sectorSeeds,
+  type VisibleSectorPresentationTone,
+} from "@/domain/sectors";
 import { createPublicDemoSnapshot } from "@/lib/demo/public-demo-content";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -25,7 +30,7 @@ import {
 
 type DetailSource = "error" | "live" | "setup";
 type DetailState = "error" | "live" | "setup";
-type DetailTone = "blue" | "gold" | "green" | "red" | "teal";
+type DetailTone = VisibleSectorPresentationTone;
 
 type DetailBadge = {
   label: string;
@@ -63,6 +68,7 @@ type DetailLinkedChallengeCard = {
   companyLabel?: string;
   href: string;
   meta: string[];
+  sectorColor: string;
   sectorLabel: string;
   sectorTone: DetailTone;
   statusLabel: string;
@@ -125,25 +131,6 @@ function formatSectorMetric(sectorActivity: PublicSectorActivityRecord | null) {
   }
 
   return `${sectorActivity.publishedChallengeCount} challenges · ${sectorActivity.publishedSolutionCount} solutions`;
-}
-
-function resolveSectorTone(sectorName: string): DetailTone {
-  if (sectorName === "Oil & Gas" || sectorName === "Energy & Utilities") {
-    return "gold";
-  }
-
-  if (sectorName === "Healthcare" || sectorName === "Finance & Banking") {
-    return "blue";
-  }
-
-  if (
-    sectorName === "Construction & Infrastructure" ||
-    sectorName === "Logistics & Supply Chain"
-  ) {
-    return "teal";
-  }
-
-  return "green";
 }
 
 function resolvePublicationTone(accessModel: PublicSolutionRecord["accessModel"]): DetailTone {
@@ -223,6 +210,10 @@ function getSectorDescription(solution: PublicSolutionRecord, sector: PublicSect
 function toLinkedChallengeCard(challenge: PublicChallengeRecord): DetailLinkedChallengeCard {
   const status = getChallengeStatus(challenge.linkedSolutionCount);
   const anonymous = challenge.anonymityMode === "anonymous";
+  const sectorPresentation = resolveSectorPresentation(
+    challenge.sectorName,
+    challenge.sectorSlug,
+  );
 
   return {
     anonymous,
@@ -233,8 +224,9 @@ function toLinkedChallengeCard(challenge: PublicChallengeRecord): DetailLinkedCh
       formatGeographyLabel(challenge.geographyLabel),
       `⏱ ${formatPublishedAt(challenge.publishedAt)}`,
     ],
+    sectorColor: sectorPresentation.color,
     sectorLabel: challenge.sectorName,
-    sectorTone: resolveSectorTone(challenge.sectorName),
+    sectorTone: resolveSectorTone(challenge.sectorName, challenge.sectorSlug),
     statusLabel: status.label,
     statusTone: status.tone,
     summary: challenge.summary,

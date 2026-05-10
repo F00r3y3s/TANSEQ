@@ -28,14 +28,14 @@
 }
 
 .callout {
-  border: 1px solid color-mix(in srgb, var(--gold) 18%, var(--bdr));
+  border: 1px solid var(--bdr);
   border-radius: 16px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 10%, var(--white)), var(--white));
+  background: var(--white);
   padding: 16px;
 }
 
 .calloutLabel {
-  color: var(--gold-dk);
+  color: var(--blue);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -118,14 +118,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--gold-dk);
+  color: var(--blue);
   font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none;
 }
 
 .providerLink:hover {
-  color: var(--gold);
+  color: var(--blue);
 }
 
 .responseActions {

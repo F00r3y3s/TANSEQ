@@ -38,8 +38,8 @@ const sparkToneMap = {
     stroke: "#1B3A6B",
   },
   gold: {
-    fill: "rgba(232, 160, 32, 0.16)",
-    stroke: "#E8A020",
+    fill: "rgba(27, 58, 107, 0.12)",
+    stroke: "#1B3A6B",
   },
   green: {
     fill: "rgba(46, 125, 82, 0.14)",
@@ -68,7 +68,7 @@ type AnalyticsViewModel = Awaited<ReturnType<typeof getPublicAnalyticsViewModel>
 type ChartPoint = { x: number; y: number };
 
 const activityLegend = [
-  { label: "This week", tone: "gold" },
+  { label: "This week", tone: "blue" },
   { label: "Previous", tone: "muted" },
   { label: "AI Events", tone: "green" },
 ] as const;
@@ -629,9 +629,9 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
                 {activityLegend.map((item) => (
                   <div className={styles.chartLegendItem} key={item.label}>
                     <span
-                      className={cx(
-                        styles.chartLegendSwatch,
-                        item.tone === "gold"
+                        className={cx(
+                          styles.chartLegendSwatch,
+                        item.tone === "blue"
                           ? styles.chartLegendGold
                           : item.tone === "muted"
                             ? styles.chartLegendMuted

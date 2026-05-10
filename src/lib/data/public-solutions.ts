@@ -6,7 +6,13 @@ import type {
   PublicSolutionRecord,
 } from "@/domain/public-records";
 import { publicReadModelCatalog } from "@/domain/public-records";
-import { sectorSeeds } from "@/domain/sectors";
+import {
+  getVisibleSectorSeeds,
+  resolveSectorPresentation,
+  resolveSectorTone,
+  sectorSeeds,
+  type VisibleSectorPresentationTone,
+} from "@/domain/sectors";
 import { createPublicDemoSnapshot } from "@/lib/demo/public-demo-content";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -18,7 +24,7 @@ import {
 
 type BrowseSource = "error" | "live" | "setup";
 type BrowseState = "empty" | "error" | "live" | "setup";
-type BrowseTone = "blue" | "gold" | "green" | "red" | "teal";
+type BrowseTone = VisibleSectorPresentationTone;
 export type SolutionsBrowseSort = "latest" | "links" | "votes";
 
 type SearchParamsRecord = Record<string, string | string[] | undefined>;
@@ -48,6 +54,7 @@ type BrowseBadge = {
 
 type BrowseQuickFilter = {
   active: boolean;
+  color?: string;
   label: string;
   priority: boolean;
   resultCount: number;
@@ -56,6 +63,7 @@ type BrowseQuickFilter = {
 
 type BrowseSectorOption = {
   active: boolean;
+  color: string;
   label: string;
   resultCount: number;
   slug: string;
@@ -84,6 +92,7 @@ type BrowseSolutionCard = {
   publicationLabel: string;
   publicationTone: BrowseTone;
   regionLabel: string;
+  sectorColor: string;
   sectorLabel: string;
   sectorTone: BrowseTone;
   summary: string;
@@ -179,25 +188,6 @@ function resolvePage(value: string) {
   const page = Number.parseInt(value, 10);
 
   return Number.isFinite(page) && page > 0 ? page : 1;
-}
-
-function resolveSectorTone(sectorName: string): BrowseTone {
-  if (sectorName === "Oil & Gas" || sectorName === "Energy & Utilities") {
-    return "gold";
-  }
-
-  if (sectorName === "Healthcare" || sectorName === "Finance & Banking") {
-    return "blue";
-  }
-
-  if (
-    sectorName === "Construction & Infrastructure" ||
-    sectorName === "Logistics & Supply Chain"
-  ) {
-    return "teal";
-  }
-
-  return "green";
 }
 
 function formatRelativeDate(input: string | null, referenceDate = new Date()) {
@@ -382,6 +372,8 @@ function toSolutionCard(
   solution: PublicSolutionRecord,
   referenceDate: Date,
 ): BrowseSolutionCard {
+  const sectorPresentation = resolveSectorPresentation(solution.sectorName, solution.sectorSlug);
+
   return {
     engagementLabel: `${solution.linkedChallengeCount} match${
       solution.linkedChallengeCount === 1 ? "" : "es"
@@ -390,8 +382,9 @@ function toSolutionCard(
     publicationLabel: toPublicationLabel(solution.accessModel),
     publicationTone: resolvePublicationTone(solution.accessModel),
     regionLabel: `${solution.coverageLabel ?? "Public listing"} · ${solution.companyName}`,
+    sectorColor: sectorPresentation.color,
     sectorLabel: solution.sectorName,
-    sectorTone: resolveSectorTone(solution.sectorName),
+    sectorTone: resolveSectorTone(solution.sectorName, solution.sectorSlug),
     summary: solution.summary,
     title: solution.title,
     votes: solution.voteCount,
@@ -552,6 +545,7 @@ function buildSectorOptions(
 
   return sectors.map((sector) => ({
     active: sector.slug === selectedSectorSlug,
+    color: resolveSectorPresentation(sector.name, sector.slug).color,
     label: sector.name,
     resultCount: counts.get(sector.slug) ?? 0,
     slug: sector.slug,
@@ -563,21 +557,20 @@ function buildQuickFilters(
   sectorActivity: PublicSectorActivityRecord[],
   selectedSectorSlug: string | null,
 ): BrowseQuickFilter[] {
-  const topActiveSlugs = sectorActivity
-    .filter((sector) => sector.publishedSolutionCount > 0)
-    .slice(0, 6)
-    .map((sector) => sector.sectorSlug);
-  const orderedSlugs = selectedSectorSlug
-    ? [selectedSectorSlug, ...topActiveSlugs.filter((slug) => slug !== selectedSectorSlug)]
-    : topActiveSlugs;
+  const visibleSlugs = getVisibleSectorSeeds(7).map((sector) => sector.slug);
+  const orderedSlugs =
+    selectedSectorSlug && !visibleSlugs.includes(selectedSectorSlug)
+      ? [selectedSectorSlug, ...visibleSlugs]
+      : visibleSlugs;
   const quickFilters = orderedSlugs
     .map((slug) => sectorOptions.find((sector) => sector.slug === slug))
     .filter((sector): sector is BrowseSectorOption => Boolean(sector))
-    .slice(0, 6)
-    .map((sector, index) => ({
+    .slice(0, 7)
+    .map((sector) => ({
       active: sector.active,
+      color: sector.color,
       label: sector.label,
-      priority: index < 2,
+      priority: false,
       resultCount: sector.resultCount,
       slug: sector.slug,
     }));

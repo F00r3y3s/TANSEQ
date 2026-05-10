@@ -1,7 +1,13 @@
 import { readSupabasePublicEnvironment } from "@/config/env";
 import { isDemoDataEnabled } from "@/config/demo";
 import { publicReadModelCatalog, type PublicChallengeRecord, type PublicSectorActivityRecord, type PublicSectorRecord } from "@/domain/public-records";
-import { sectorSeeds } from "@/domain/sectors";
+import {
+  getVisibleSectorSeeds,
+  resolveSectorPresentation,
+  resolveSectorTone,
+  sectorSeeds,
+  type VisibleSectorPresentationTone,
+} from "@/domain/sectors";
 import { createPublicDemoSnapshot } from "@/lib/demo/public-demo-content";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -13,7 +19,7 @@ import {
 
 type BrowseSource = "error" | "live" | "setup";
 type BrowseState = "empty" | "error" | "live" | "setup";
-type BrowseTone = "blue" | "gold" | "green" | "red" | "teal";
+type BrowseTone = VisibleSectorPresentationTone;
 export type ChallengeBrowseSort = "latest" | "oldest" | "matches";
 export type ChallengeBrowseStatus = "all" | "open" | "solved";
 
@@ -43,6 +49,7 @@ type BrowseBadge = {
 
 type BrowseQuickFilter = {
   active: boolean;
+  color?: string;
   label: string;
   priority: boolean;
   resultCount: number;
@@ -51,6 +58,7 @@ type BrowseQuickFilter = {
 
 type BrowseSectorOption = {
   active: boolean;
+  color: string;
   label: string;
   resultCount: number;
   slug: string;
@@ -79,6 +87,7 @@ type BrowseChallengeCard = {
   href: string;
   id: string;
   meta: string[];
+  sectorColor: string;
   sectorLabel: string;
   sectorTone: BrowseTone;
   statusLabel: string;
@@ -175,25 +184,6 @@ function resolvePage(value: string) {
   const page = Number.parseInt(value, 10);
 
   return Number.isFinite(page) && page > 0 ? page : 1;
-}
-
-function resolveSectorTone(sectorName: string): BrowseTone {
-  if (sectorName === "Oil & Gas" || sectorName === "Energy & Utilities") {
-    return "gold";
-  }
-
-  if (sectorName === "Healthcare" || sectorName === "Finance & Banking") {
-    return "blue";
-  }
-
-  if (
-    sectorName === "Construction & Infrastructure" ||
-    sectorName === "Logistics & Supply Chain"
-  ) {
-    return "teal";
-  }
-
-  return "green";
 }
 
 function formatRelativeDate(input: string | null, referenceDate = new Date()) {
@@ -384,6 +374,10 @@ function toChallengeCard(
 ): BrowseChallengeCard {
   const anonymous = challenge.anonymityMode === "anonymous";
   const status = getStatus(challenge.linkedSolutionCount);
+  const sectorPresentation = resolveSectorPresentation(
+    challenge.sectorName,
+    challenge.sectorSlug,
+  );
 
   return {
     anonymous,
@@ -395,8 +389,9 @@ function toChallengeCard(
       formatGeographyLabel(challenge.geographyLabel),
       `⏱ ${formatRelativeDate(challenge.publishedAt, referenceDate)}`,
     ],
+    sectorColor: sectorPresentation.color,
     sectorLabel: challenge.sectorName,
-    sectorTone: resolveSectorTone(challenge.sectorName),
+    sectorTone: resolveSectorTone(challenge.sectorName, challenge.sectorSlug),
     statusLabel: status.label,
     statusTone: status.tone,
     summary: challenge.summary,
@@ -557,6 +552,7 @@ function buildSectorOptions(
 
   return sectors.map((sector) => ({
     active: sector.slug === selectedSectorSlug,
+    color: resolveSectorPresentation(sector.name, sector.slug).color,
     label: sector.name,
     resultCount: counts.get(sector.slug) ?? 0,
     slug: sector.slug,
@@ -568,21 +564,20 @@ function buildQuickFilters(
   sectorActivity: PublicSectorActivityRecord[],
   selectedSectorSlug: string | null,
 ): BrowseQuickFilter[] {
-  const topActiveSlugs = sectorActivity
-    .filter((sector) => sector.publishedChallengeCount > 0)
-    .slice(0, 6)
-    .map((sector) => sector.sectorSlug);
-  const orderedSlugs = selectedSectorSlug
-    ? [selectedSectorSlug, ...topActiveSlugs.filter((slug) => slug !== selectedSectorSlug)]
-    : topActiveSlugs;
+  const visibleSlugs = getVisibleSectorSeeds(7).map((sector) => sector.slug);
+  const orderedSlugs =
+    selectedSectorSlug && !visibleSlugs.includes(selectedSectorSlug)
+      ? [selectedSectorSlug, ...visibleSlugs]
+      : visibleSlugs;
   const quickFilters = orderedSlugs
     .map((slug) => sectorOptions.find((sector) => sector.slug === slug))
     .filter((sector): sector is BrowseSectorOption => Boolean(sector))
-    .slice(0, 6)
-    .map((sector, index) => ({
+    .slice(0, 7)
+    .map((sector) => ({
       active: sector.active,
+      color: sector.color,
       label: sector.label,
-      priority: index < 2,
+      priority: false,
       resultCount: sector.resultCount,
       slug: sector.slug,
     }));

@@ -13,7 +13,7 @@
 
 .eyebrow {
   margin-bottom: 4px;
-  color: var(--gold);
+  color: var(--blue);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -73,11 +73,9 @@
 
 .notice {
   margin: 0 0 14px;
-  border: 1px dashed rgba(232, 160, 32, 0.34);
+  border: 1px dashed var(--bdr);
   border-radius: var(--radius-sm);
-  background:
-    linear-gradient(135deg, rgba(232, 160, 32, 0.08), rgba(27, 58, 107, 0.04)),
-    var(--white);
+  background: var(--white);
   color: var(--t2);
   font-size: 0.84rem;
   line-height: 1.65;
@@ -130,14 +128,14 @@
 
 .sparkValue {
   color: var(--t1);
-  font-family: var(--font-heading), system-ui, sans-serif;
+  font-family: var(--font-mono), monospace;
   font-size: 1.8rem;
   font-weight: 800;
   line-height: 1.1;
 }
 
 .sparkValueGold {
-  color: var(--gold);
+  color: var(--blue);
 }
 
 .deltaBadge {
@@ -185,8 +183,8 @@
 }
 
 .goalValue {
-  color: var(--gold);
-  font-family: var(--font-heading), system-ui, sans-serif;
+  color: var(--blue);
+  font-family: var(--font-mono), monospace;
   font-size: 2.8rem;
   font-weight: 800;
   line-height: 1;
@@ -217,14 +215,14 @@
 }
 
 .ringProgress {
-  stroke: var(--gold);
+  stroke: var(--blue);
   stroke-dashoffset: 25;
   stroke-linecap: round;
 }
 
 .ringLabel {
   position: absolute;
-  color: var(--gold);
+  color: var(--blue);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -239,7 +237,7 @@
 }
 
 .goalMetaValue {
-  color: var(--gold);
+  color: var(--blue);
   font-weight: 600;
 }
 
@@ -262,7 +260,7 @@
 .progressFill {
   height: 100%;
   border-radius: 3px;
-  background: var(--gold);
+  background: var(--blue);
 }
 
 .mainGrid {
@@ -321,7 +319,7 @@
 }
 
 .chartLegendGold {
-  background: var(--gold);
+  background: var(--blue);
 }
 
 .chartLegendGreen {
@@ -371,12 +369,12 @@
 }
 
 .tab:hover {
-  color: var(--gold);
+  color: var(--blue);
 }
 
 .tabActive {
-  border-bottom-color: var(--gold);
-  color: var(--gold);
+  border-bottom-color: var(--blue);
+  color: var(--blue);
 }
 
 .activityChart {
@@ -396,7 +394,7 @@
 }
 
 .activityAreaGold {
-  fill: rgba(232, 160, 32, 0.12);
+  fill: rgba(27, 58, 107, 0.1);
 }
 
 .activityAreaGreen {
@@ -412,7 +410,7 @@
 }
 
 .activityLineGold {
-  stroke: var(--gold);
+  stroke: var(--blue);
 }
 
 .activityLinePrevious {
@@ -429,7 +427,7 @@
 }
 
 .activityDotGold {
-  fill: var(--gold);
+  fill: var(--blue);
 }
 
 .activityDotGreen {
@@ -479,7 +477,7 @@
 }
 
 .summaryGold {
-  background: var(--gold);
+  background: var(--blue);
 }
 
 .summaryGreen {
@@ -565,7 +563,7 @@
 }
 
 .regionGold {
-  color: var(--gold);
+  color: var(--blue);
 }
 
 .regionGreen {
@@ -582,7 +580,7 @@
 }
 
 .sessionsRate {
-  color: var(--gold);
+  color: var(--blue);
   font-family: var(--font-heading), system-ui, sans-serif;
   font-size: 1.65rem;
   font-weight: 800;

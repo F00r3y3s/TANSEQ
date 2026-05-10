@@ -256,12 +256,12 @@ const geographyLabelMap: Record<string, string> = {
 
 const emirateColorMap: Record<string, string> = {
   "Abu Dhabi": "#1B3A6B",
-  Ajman: "#8E44AD",
+  Ajman: "#5C7FA3",
   Dubai: "#E8A020",
   Fujairah: "#C0392B",
-  "Ras Al Khaimah": "#16A085",
+  "Ras Al Khaimah": "#7AAE8A",
   Sharjah: "#2E7D52",
-  "Umm Al Quwain": "#5D6D7E",
+  "Umm Al Quwain": "#6B7A99",
   UAE: "#1B3A6B",
 };
 
@@ -273,8 +273,8 @@ const sectorPresentationMap: Record<
   }
 > = {
   "edtech-providers": {
-    color: "#3B82F6",
-    tone: "blue",
+    color: "#6B7A99",
+    tone: "teal",
   },
   "foundations-ngos": {
     color: "#C0392B",
@@ -285,7 +285,7 @@ const sectorPresentationMap: Record<
     tone: "blue",
   },
   "private-schools": {
-    color: "#8E44AD",
+    color: "#5C7FA3",
     tone: "teal",
   },
   "public-schools": {
@@ -293,8 +293,8 @@ const sectorPresentationMap: Record<
     tone: "green",
   },
   "research-institutions": {
-    color: "#16A085",
-    tone: "teal",
+    color: "#7AAE8A",
+    tone: "green",
   },
   "universities-he": {
     color: "#E8A020",

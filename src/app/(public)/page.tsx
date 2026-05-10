@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Route } from "next";
 
 import { ButtonLink } from "@/components/ui/button";
 import { buildProtectedAuthRedirect } from "@/lib/auth/navigation";
 import { getCurrentViewer } from "@/lib/auth/server";
+import { withAlpha } from "@/lib/color";
 import { getPublicDashboardViewModel } from "@/lib/data/public-dashboard";
 import { cx } from "@/lib/cx";
 
@@ -23,20 +25,37 @@ const sparkToneMap = {
     stroke: "#1B3A6B",
   },
   gold: {
-    fill: "rgba(232, 160, 32, 0.16)",
-    stroke: "#E8A020",
+    fill: "rgba(27, 58, 107, 0.12)",
+    stroke: "#1B3A6B",
   },
   green: {
     fill: "rgba(46, 125, 82, 0.14)",
     stroke: "#2E7D52",
   },
   teal: {
-    fill: "rgba(0, 171, 235, 0.14)",
-    stroke: "#1B3A6B",
+    fill: "rgba(92, 127, 163, 0.14)",
+    stroke: "#5C7FA3",
   },
 } as const;
 
 type SparkTone = keyof typeof sparkToneMap;
+type CSSVariableStyle = CSSProperties & Record<`--${string}`, string>;
+
+function buildSectorBadgeStyle(color: string) {
+  return {
+    "--badge-background": withAlpha(color, 0.12),
+    "--badge-border": withAlpha(color, 0.3),
+    "--badge-color": color,
+  } as CSSVariableStyle;
+}
+
+function buildSectorPillStyle(color: string, active = false) {
+  return {
+    background: active ? color : withAlpha(color, 0.08),
+    borderColor: active ? color : withAlpha(color, 0.24),
+    color: active ? "#FFFFFF" : color,
+  } as CSSProperties;
+}
 
 function buildSparkPoints(values: number[], width: number, height: number, padding = 2) {
   const series = values.length > 0 ? values : [0];
@@ -220,20 +239,21 @@ export default async function DashboardPage() {
           <div className={styles.pills}>
             {dashboard.sectorPills.map((pill, index) => {
               const href = pill.slug ? (`/challenges?sector=${pill.slug}` as Route) : "/challenges";
+              const pillColor = pill.color ?? "#1B3A6B";
+              const isActive = index === 0;
 
               return (
                 <Link
                   className={cx(
                     styles.pill,
-                    index === 0 && styles.pillActive,
-                    index > 0 && index < 3 && styles.pillPriority,
+                    isActive && styles.pillActive,
                   )}
                   href={href}
                   key={`${pill.slug ?? "all"}-${pill.label}`}
+                  style={buildSectorPillStyle(pillColor, isActive)}
                 >
                   <span className={styles.pillDot} />
                   {pill.label}
-                  {index > 0 && index < 3 ? " \u2605" : ""}
                 </Link>
               );
             })}
@@ -248,7 +268,10 @@ export default async function DashboardPage() {
                   key={challenge.href}
                 >
                   <div className={styles.challengeTop}>
-                    <span className={cx(styles.badge, badgeToneClassMap[challenge.sectorTone])}>
+                    <span
+                      className={cx(styles.badge, badgeToneClassMap[challenge.sectorTone])}
+                      style={buildSectorBadgeStyle(challenge.sectorColor)}
+                    >
                       {challenge.sectorLabel}
                     </span>
                     <span className={cx(styles.badge, badgeToneClassMap[challenge.statusTone])}>
@@ -296,13 +319,21 @@ export default async function DashboardPage() {
               dashboard.sectorProgress.map((row) => (
                 <div className={styles.sectorRow} key={row.label}>
                   <div className={styles.sectorInfo}>
-                    <span className={cx(styles.badge, badgeToneClassMap[row.tone])}>{row.label}</span>
+                    <span
+                      className={cx(styles.badge, badgeToneClassMap[row.tone])}
+                      style={buildSectorBadgeStyle(row.color)}
+                    >
+                      {row.label}
+                    </span>
                     <span className={styles.sectorCount}>{row.count}</span>
                   </div>
-                  <div className={styles.sectorTrack}>
+                  <div
+                    className={styles.sectorTrack}
+                    style={{ background: withAlpha(row.color, 0.16) }}
+                  >
                     <div
-                      className={cx(styles.sectorFill, styles[`sector${row.tone[0].toUpperCase()}${row.tone.slice(1)}`])}
-                      style={{ width: row.width }}
+                      className={styles.sectorFill}
+                      style={{ background: row.color, width: row.width }}
                     />
                   </div>
                 </div>

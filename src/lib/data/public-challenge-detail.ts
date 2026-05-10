@@ -9,7 +9,12 @@ import type {
   PublicSolutionRecord,
 } from "@/domain/public-records";
 import { publicReadModelCatalog } from "@/domain/public-records";
-import { sectorSeeds } from "@/domain/sectors";
+import {
+  resolveSectorPresentation,
+  resolveSectorTone,
+  sectorSeeds,
+  type VisibleSectorPresentationTone,
+} from "@/domain/sectors";
 import { createPublicDemoSnapshot } from "@/lib/demo/public-demo-content";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -23,7 +28,7 @@ import {
 
 type DetailSource = "error" | "live" | "setup";
 type DetailState = "error" | "live" | "setup";
-type DetailTone = "blue" | "gold" | "green" | "red" | "teal";
+type DetailTone = VisibleSectorPresentationTone;
 
 type DetailBadge = {
   label: string;
@@ -52,6 +57,7 @@ type DetailLinkedSolutionCard = {
   publicationLabel: string;
   publicationTone: DetailTone;
   regionLabel: string;
+  sectorColor: string;
   sectorLabel: string;
   sectorTone: DetailTone;
   summary: string;
@@ -106,25 +112,6 @@ function buildDemoChallengeDetail(slug: string) {
       demo.sectorActivity.find((row) => row.sectorSlug === challenge.sectorSlug) ?? null,
     source: "live",
   });
-}
-
-function resolveSectorTone(sectorName: string): DetailTone {
-  if (sectorName === "Oil & Gas" || sectorName === "Energy & Utilities") {
-    return "gold";
-  }
-
-  if (sectorName === "Healthcare" || sectorName === "Finance & Banking") {
-    return "blue";
-  }
-
-  if (
-    sectorName === "Construction & Infrastructure" ||
-    sectorName === "Logistics & Supply Chain"
-  ) {
-    return "teal";
-  }
-
-  return "green";
 }
 
 function resolvePublicationTone(accessModel: PublicSolutionRecord["accessModel"]): DetailTone {
@@ -192,6 +179,8 @@ function getSectorDescription(challenge: PublicChallengeRecord, sector: PublicSe
 }
 
 function toLinkedSolutionCard(solution: PublicSolutionRecord): DetailLinkedSolutionCard {
+  const sectorPresentation = resolveSectorPresentation(solution.sectorName, solution.sectorSlug);
+
   return {
     engagementLabel: `${solution.linkedChallengeCount} match${
       solution.linkedChallengeCount === 1 ? "" : "es"
@@ -200,8 +189,9 @@ function toLinkedSolutionCard(solution: PublicSolutionRecord): DetailLinkedSolut
     publicationLabel: toPublicationLabel(solution.accessModel),
     publicationTone: resolvePublicationTone(solution.accessModel),
     regionLabel: `${solution.coverageLabel ?? "Public listing"} · ${solution.companyName}`,
+    sectorColor: sectorPresentation.color,
     sectorLabel: solution.sectorName,
-    sectorTone: resolveSectorTone(solution.sectorName),
+    sectorTone: resolveSectorTone(solution.sectorName, solution.sectorSlug),
     summary: solution.summary,
     title: solution.title,
     votes: solution.voteCount,

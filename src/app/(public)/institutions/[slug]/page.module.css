@@ -23,9 +23,9 @@
   width: 68px;
   height: 68px;
   place-items: center;
-  border: 1px solid rgba(27, 58, 107, 0.16);
+  border: 1px solid var(--bdr);
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, rgba(27, 58, 107, 0.11), rgba(232, 160, 32, 0.14));
+  background: linear-gradient(135deg, rgba(27, 58, 107, 0.12), rgba(27, 58, 107, 0.04));
   color: var(--blue);
   font-family: var(--font-mono), monospace;
   font-size: 0.86rem;
@@ -41,6 +41,7 @@
 
 .typeBadge,
 .privacyBadge {
+  border: 1px solid transparent;
   border-radius: 5px;
   font-size: 0.7rem;
   font-weight: 800;
@@ -102,15 +103,15 @@
 }
 
 .profileBand {
-  border: 1px solid rgba(232, 160, 32, 0.28);
+  border: 1px solid var(--bdr);
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, rgba(232, 160, 32, 0.08), rgba(27, 58, 107, 0.04)), var(--white);
+  background: var(--white);
   margin-bottom: 22px;
   padding: 16px 18px;
 }
 
 .bandLabel {
-  color: var(--gold);
+  color: var(--blue);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -143,7 +144,7 @@
 }
 
 .statValue {
-  color: var(--gold);
+  color: var(--blue);
   font-family: var(--font-mono), monospace;
   font-size: 1.8rem;
   font-weight: 800;
@@ -205,9 +206,23 @@
 }
 
 .recordMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   color: var(--t2);
   font-size: 0.76rem;
   text-transform: capitalize;
+}
+
+.recordBadge {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 9px;
+  text-transform: none;
 }
 
 .emptyState {

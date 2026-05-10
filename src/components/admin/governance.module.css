@@ -29,14 +29,14 @@
 }
 
 .listLink:hover {
-  border-color: var(--gold);
+  border-color: var(--blue);
   box-shadow: var(--shadow-card);
   transform: translateY(-1px);
 }
 
 .listLinkSelected {
-  border-color: var(--gold);
-  box-shadow: var(--shadow-gold);
+  border-color: var(--blue);
+  box-shadow: var(--shadow-blue);
 }
 
 .listTop {

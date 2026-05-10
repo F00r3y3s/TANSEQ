@@ -17,7 +17,7 @@
 }
 
 .eyebrow {
-  color: var(--gold);
+  color: var(--blue);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -77,13 +77,13 @@
 }
 
 .tabLink:hover {
-  border-color: var(--gold);
-  color: var(--gold-dk);
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 .tabActive {
-  border-color: var(--gold);
-  background: var(--gold);
+  border-color: var(--blue);
+  background: var(--blue);
   color: var(--white);
 }
 
@@ -210,7 +210,7 @@
 .progressFill {
   height: 100%;
   border-radius: 3px;
-  background: var(--gold);
+  background: var(--blue);
 }
 
 .progressValue {
@@ -263,7 +263,7 @@
   height: 24px;
   flex-shrink: 0;
   border-radius: var(--radius-pill);
-  background: var(--gold);
+  background: var(--blue);
 }
 
 .toggleOff {
@@ -314,8 +314,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: var(--gold);
-  box-shadow: 0 2px 8px rgba(232, 160, 32, 0.3);
+  background: var(--blue);
+  box-shadow: var(--shadow-blue);
   color: var(--white);
   font-family: var(--font-heading), system-ui, sans-serif;
   font-size: 11px;
@@ -371,7 +371,7 @@
 
 .messageUserBubble {
   border-radius: 14px 4px 14px 14px;
-  background: var(--gold);
+  background: var(--blue);
   color: var(--white);
   font-weight: 500;
 }
@@ -403,8 +403,8 @@
 }
 
 .suggestion:hover {
-  border-color: var(--gold);
-  background: var(--gold-pale);
+  border-color: var(--blue);
+  background: var(--blue-bg);
   color: var(--t1);
 }
 

@@ -1,11 +1,17 @@
 .pill {
+  --pill-background: var(--white);
+  --pill-border: var(--bdr);
+  --pill-color: var(--t2);
+  --pill-active-background: var(--blue);
+  --pill-active-border: var(--blue);
+  --pill-active-color: var(--white);
   display: inline-flex;
   align-items: center;
   gap: 6px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--bdr);
-  background: var(--white);
-  color: var(--t2);
+  border: 1.5px solid var(--pill-border);
+  background: var(--pill-background);
+  color: var(--pill-color);
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: 600;
@@ -18,19 +24,20 @@
 }
 
 .pill:hover {
-  border-color: var(--gold);
-  color: var(--gold-dk);
+  border-color: var(--blue);
+  color: var(--blue);
   transform: translateY(-1px);
 }
 
 .active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--white);
+  background: var(--pill-active-background);
+  border-color: var(--pill-active-border);
+  color: var(--pill-active-color);
 }
 
 .priority {
-  border-color: rgba(232, 160, 32, 0.4);
+  border-color: var(--bdr);
+  background: rgba(232, 160, 32, 0.08);
   color: var(--gold-dk);
 }
 

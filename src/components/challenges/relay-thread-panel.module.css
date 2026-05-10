@@ -49,8 +49,8 @@
 }
 
 .challengeLink:hover {
-  border-color: var(--gold);
-  color: var(--gold-dk);
+  border-color: var(--blue);
+  color: var(--blue);
   transform: translateY(-1px);
 }
 
@@ -95,8 +95,8 @@
 
 .messageOwn {
   margin-left: auto;
-  background: color-mix(in srgb, var(--gold) 18%, var(--white));
-  border: 1px solid color-mix(in srgb, var(--gold) 34%, var(--bdr));
+  background: color-mix(in srgb, var(--blue) 10%, var(--white));
+  border: 1px solid color-mix(in srgb, var(--blue) 26%, var(--bdr));
 }
 
 .messageOther {

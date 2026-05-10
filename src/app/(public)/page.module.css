@@ -8,9 +8,9 @@
   grid-template-columns: 1fr auto;
   gap: 32px;
   align-items: center;
-  border: 1px solid rgba(232, 160, 32, 0.2);
+  border: 1px solid var(--bdr);
   border-radius: 16px;
-  background: linear-gradient(135deg, var(--gold-pale), var(--white) 70%);
+  background: var(--white);
   padding: 32px 36px;
   margin-bottom: 20px;
 }
@@ -57,7 +57,7 @@
 
 .eyebrow {
   margin: 12px 0 10px;
-  color: var(--gold);
+  color: var(--blue);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -109,7 +109,7 @@
 
 .heroStatValue {
   color: var(--t1);
-  font-family: var(--font-heading), system-ui, sans-serif;
+  font-family: var(--font-mono), monospace;
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
@@ -132,11 +132,9 @@
 
 .notice {
   margin: 0 0 16px;
-  border: 1px dashed rgba(232, 160, 32, 0.34);
+  border: 1px dashed var(--bdr);
   border-radius: 12px;
-  background:
-    linear-gradient(135deg, rgba(232, 160, 32, 0.08), rgba(27, 58, 107, 0.04)),
-    var(--white);
+  background: var(--white);
   color: var(--t2);
   font-size: 0.84rem;
   line-height: 1.65;
@@ -152,7 +150,6 @@
 
 .statCard {
   border: 1px solid var(--bdr);
-  border-top: 3px solid var(--gold);
   border-radius: 14px;
   background: var(--white);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -187,7 +184,7 @@
 
 .statValue {
   color: var(--t1);
-  font-family: var(--font-heading), system-ui, sans-serif;
+  font-family: var(--font-mono), monospace;
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
@@ -233,7 +230,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--gold);
+  color: var(--blue);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -272,18 +269,19 @@
 }
 
 .pill:hover {
-  border-color: var(--gold);
-  color: var(--gold-dk);
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 .pillActive {
-  border-color: var(--gold);
-  background: var(--gold);
+  border-color: var(--blue);
+  background: var(--blue);
   color: var(--white);
 }
 
 .pillPriority {
-  border-color: rgba(232, 160, 32, 0.4);
+  border-color: var(--bdr);
+  background: rgba(232, 160, 32, 0.08);
   color: var(--gold-dk);
 }
 
@@ -319,7 +317,7 @@
 }
 
 .challengeCard:hover {
-  border-color: var(--gold-lt);
+  border-color: rgba(27, 58, 107, 0.24);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   transform: translateY(-2px);
 }
@@ -367,7 +365,7 @@
 }
 
 .badgeTeal {
-  border-color: rgba(0, 171, 235, 0.3);
+  border-color: color-mix(in srgb, var(--teal) 30%, white);
   background: var(--teal-bg);
   color: var(--teal);
 }
@@ -417,7 +415,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 5px;
-  background: linear-gradient(135deg, var(--teal), var(--blue));
+  background: linear-gradient(135deg, var(--blue), var(--gold));
   color: var(--white);
   font-size: 9px;
   font-weight: 700;

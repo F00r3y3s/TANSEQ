@@ -31,8 +31,8 @@
 }
 
 .control:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(232, 160, 32, 0.15);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(27, 58, 107, 0.14);
 }
 
 .textarea {

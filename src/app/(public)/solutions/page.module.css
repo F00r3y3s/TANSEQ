@@ -143,13 +143,13 @@
 }
 
 .pageLink:hover {
-  border-color: var(--gold);
-  color: var(--gold-dk);
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 .pageLinkActive {
-  border-color: var(--gold);
-  background: var(--gold);
+  border-color: var(--blue);
+  background: var(--blue);
   color: var(--white);
 }
 

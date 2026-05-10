@@ -1,13 +1,19 @@
+import type { CSSProperties } from "react";
+
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Surface } from "@/components/ui/surface";
+import { withAlpha } from "@/lib/color";
 import { cx } from "@/lib/cx";
 
 import styles from "./challenge-card.module.css";
+
+type CSSVariableStyle = CSSProperties & Record<`--${string}`, string>;
 
 type ChallengeCardProps = {
   anonymous?: boolean;
   companyLabel?: string;
   meta: readonly string[];
+  sectorColor?: string;
   sectorLabel: string;
   sectorTone: BadgeTone;
   statusLabel: string;
@@ -29,6 +35,7 @@ export function ChallengeCard({
   anonymous = false,
   companyLabel,
   meta,
+  sectorColor,
   sectorLabel,
   sectorTone,
   statusLabel,
@@ -38,12 +45,21 @@ export function ChallengeCard({
 }: ChallengeCardProps) {
   const ownerLabel = anonymous ? "Anonymous" : companyLabel ?? "Verified Member";
   const avatarLabel = anonymous ? "👤" : getInitials(ownerLabel);
+  const sectorBadgeStyle = sectorColor
+    ? ({
+        "--badge-background": withAlpha(sectorColor, 0.12),
+        "--badge-border": withAlpha(sectorColor, 0.3),
+        "--badge-color": sectorColor,
+      } as CSSVariableStyle)
+    : undefined;
 
   return (
     <Surface className={styles.card} interactive>
       <div className={styles.top}>
         <div className={styles.topMeta}>
-          <Badge tone={sectorTone}>{sectorLabel}</Badge>
+          <Badge style={sectorBadgeStyle} tone={sectorTone}>
+            {sectorLabel}
+          </Badge>
           <Badge tone={statusTone}>{statusLabel}</Badge>
         </div>
       </div>
